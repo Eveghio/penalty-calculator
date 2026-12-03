@@ -14,14 +14,19 @@ const SC={
    S.end={...S.end,type:'early',date:'01.08.2026',method:'period',rule:'earlier',noticeDate:'05.08.2026',noticeN:'1',noticeUnit:'months',dayCount:'both'};S.payments=[{date:'28.06.2024',amount:'12000'},{date:'15.03.2025',amount:'8000'}];},
  cafe2:S=>{S.case={...S.case,lessee:'ტესტი F',ctype:'იჯარა',tags:['ღია კაფე'],signed:'01.08.2020',reportDate:'01.12.2026'};S.mode='auto';S.gen={...S.gen,start:'01.08.2020',periodMonths:'1',timing:'arrears',dueMode:'offset',dueOffset:'5',rents:[{from:'',annual:'3600'}]};S.end={...S.end,type:'none'};S.payments=[{date:'10.09.2020',amount:'300'}];},
  ads:S=>{S.case={...S.case,lessee:'ტესტი G',ctype:'იჯარა',tags:['გარე რეკლამა'],signed:'10.01.2019',reportDate:'01.12.2026'};S.mode='auto';S.gen={...S.gen,start:'15.01.2019',periodMonths:'1',timing:'arrears',dueMode:'dom',dueDay:'5',rents:[{from:'',annual:'12000'}]};S.end={...S.end,type:'none'};},
+ stopA:S=>{SC.table(S);S.case.tags=[];S.penalty={type:'pct',rate:'0.1',minDaily:'',fixed:'',afterEnd:'stop'};},
+ stopB:S=>{SC.covid(S);S.case.tags=[];S.penalty={type:'pct',rate:'0.1',minDaily:'',fixed:'',afterEnd:'stop'};S.payments.push({date:'10.10.2024',amount:'4000'});},
+ stopC:S=>{SC.written(S);S.case.tags=[];S.case.reportDate='15.07.2026';S.penalty={type:'pct',rate:'0.1',minDaily:'',fixed:'',afterEnd:'stop'};},
+ stopD:S=>{SC.covid(S);S.case.tags=[];S.end={...S.end,date:'15.10.2020',rule:'natural'};S.penalty={type:'pct',rate:'0.1',minDaily:'',fixed:'',afterEnd:'stop'};},
  may20:S=>{S.case={...S.case,lessee:'ტესტი H',ctype:'აღნაგობა',tags:[],signed:'20.05.2020',reportDate:'01.12.2026'};S.mode='auto';S.gen={...S.gen,start:'20.05.2020',periodMonths:'1',timing:'arrears',dueMode:'dom',dueDay:'5',rents:[{from:'',annual:'12000'}]};S.end={...S.end,type:'none'};},
 };
 (async()=>{
  const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1400,height:1000},acceptDownloads:true});
  const errs=[]; pg.on('pageerror',e=>errs.push(e.message)); pg.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.text())});
  await pg.goto('file://'+process.cwd()+'/out.html');
+ await pg.evaluate(src=>{window.__SCSRC=src;},'{'+Object.entries(SC).map(([k,f])=>k+':'+f.toString()).join(',')+'}');
  for(const [name,f] of Object.entries(SC)){
-   const res=await pg.evaluate(([fs])=>{ const S=JSON.parse(JSON.stringify(window.__pc.S)); const f=eval('('+fs+')'); 
+   const res=await pg.evaluate(([fs])=>{ const S=JSON.parse(JSON.stringify(window.__pc.S)); const SC=eval('('+window.__SCSRC+')'); const f=eval('('+fs+')'); 
      const B=JSON.parse(JSON.stringify(S)); Object.assign(B,{charges:[{due:'',amount:'',note:''}],extra:[{date:'',due:'',amount:'',note:''}],payments:[],penPayments:[],penChanges:[],reliefPick:{},reliefsCase:[]}); B.end={...B.end,type:'none',dayCount:'standard'};
      f(B); window.__pc.S=B; const C=window.__pc.compile();
      return {s:C.res&&C.res.summary&&{debt:C.res.summary.debt,base:C.res.summary.base,notDue:C.res.summary.notDue,pen:C.res.summary.penDebt,daily:C.res.summary.dailyNow,up:C.res.summary.upcoming.map(u=>[window.__pc.E.fmtD(u.date),u.daily])},W:C.W.concat(C.W3,C.WR).map(x=>x[1]),rel:C.rel.map(r=>r.name+' '+window.__pc.E.fmtD(r.from)).join('; '),stub:C.stub&&C.stub.formula,n:C.res&&C.res.rows.length};
@@ -29,6 +34,7 @@ const SC={
    console.log('==',name,JSON.stringify(res));
    await pg.waitForTimeout(200);
    const [dl]=await Promise.all([pg.waitForEvent('download'),pg.click('#bCheck')]); await dl.saveAs('chk/'+name+'.xlsx');
+   if(name==='stopA'||name==='stopD'){ await pg.click('[data-tab=report]'); await pg.waitForTimeout(300); await pg.screenshot({path:'s_rep_'+name+'.png',fullPage:true}); await pg.click('[data-tab=data]'); await pg.waitForTimeout(200); await pg.screenshot({path:'s_data_'+name+'.png',fullPage:true}); }
    if(name==='covid'){ await pg.click('[data-tab=report]'); await pg.waitForTimeout(300); await pg.screenshot({path:'s_rep_covid.png',fullPage:true}); await pg.click('[data-tab=data]'); await pg.waitForTimeout(200); await pg.screenshot({path:'s_data_covid.png',fullPage:true}); }
    if(name==='written'){ const [d2]=await Promise.all([pg.waitForEvent('download'),pg.click('#bXlsx')]); await d2.saveAs('chk/written_value.xlsx'); }
  }

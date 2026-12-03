@@ -238,6 +238,8 @@
        payments     – [{date, amount}] გადახდილი ქირა
        penPayments  – [{date, amount}] გადახდილი პირგასამტეხლო
        penReliefs   – [{from, to}] პერიოდები, როცა პირგასამტეხლო არ ირიცხება (ჩათვლით)
+       penStop      – (არჩევითი) ბოლო დღე, როცა პირგასამტეხლო ირიცხება (შეწყვეტის დღე).
+                      ამის შემდეგ პირგასამტეხლო აღარ ირიცხება, ქირის დავალიანება კი ჩვეულებრივ ითვლება.
      }
      ყოველ „მოვლენის თარიღზე“ (ვადა, გადახდა, შეწყვეტა…) ვითვლით:
        ქირის დავალიანება = ყველა დარიცხული (ამ დღემდე) − ყველა გადახდილი
@@ -256,6 +258,9 @@
     // პირგასამტეხლოს „დღე“ d ნიშნავს მონაკვეთს (წინა, d]. შეღავათი [from,to] მოიცავს
     // მონაკვეთებს, რომლებიც იწყება from−1-დან to−1-მდე.
     const reliefFor = segStart => reliefs.find(r => segStart >= r.from - 1 && segStart <= r.to - 1) || null;
+    // შეწყვეტის შემდეგ პირგასამტეხლო არ ირიცხება: მონაკვეთი (წინა, d] გაჩერებულია, თუ წინა ≥ penStop
+    const penStop = inp.penStop != null ? inp.penStop : null;
+    const stoppedAt = segStart => penStop != null && segStart >= penStop;
 
     // ყველა მოვლენის თარიღი
     const set = new Set();
@@ -265,6 +270,7 @@
     terms.forEach(t => { if (t.from != null) set.add(t.from - 1); });
     (inp.marks || []).forEach(mk => set.add(mk.date));
     if (R != null) set.add(R);
+    if (penStop != null) set.add(penStop);
     const first = Math.min(...charges.map(c => c.date), ...pays.map(p => p.date));
     const all = [...set].filter(d => d != null && !isNaN(d)).sort((a, b) => a - b);
     const dates = all.filter(d => d <= R && d >= first);
@@ -277,9 +283,10 @@
       const row = { date: d, events: [], charged: 0, paid: 0, penPaid: 0 };
       if (prev != null) {
         const days = d - prev, relief = reliefFor(prev), term = termAt(terms, prev + 1);
-        const daily = relief ? 0 : dailyPenalty(prevBase, term);
+        const stopped = stoppedAt(prev);
+        const daily = relief || stopped ? 0 : dailyPenalty(prevBase, term);
         const acc = round2(daily * days);
-        row.seg = { from: prev, to: d, days, base: prevBase > 0.004 ? prevBase : 0, daily, acc, relief, term };
+        row.seg = { from: prev, to: d, days, base: prevBase > 0.004 ? prevBase : 0, daily, acc, relief, term, stopped };
         penAccrued = round2(penAccrued + acc);
       }
       charges.filter(c => c.date === d).forEach(c => { row.charged = round2(row.charged + c.amount); row.events.push({ t: c.kind === 'stub' ? 'stub' : c.kind === 'credit' ? 'credit' : c.kind === 'deferred' ? 'deferred' : 'charge', c }); });
@@ -290,6 +297,7 @@
       reliefs.filter(r => r.to === d).forEach(r => row.events.push({ t: 'relief-end', r }));
       terms.filter(t => t.from != null && t.from - 1 === d).forEach(t => row.events.push({ t: 'term', term: t }));
       (inp.marks || []).filter(mk => mk.date === d).forEach(mk => row.events.push({ t: 'mark', mk }));
+      if (penStop != null && d === penStop) row.events.push({ t: 'penstop' });
       if (d === R) row.events.push({ t: 'report' });
       penPaid = round2(penPaid + row.penPaid);
       const paidTotal = sumUpTo(pays, 'date', d);
@@ -306,13 +314,13 @@
     let runBase = last.base;
     future.forEach(d => charges.filter(c => c.due === d && c.date <= R).forEach(c => {
       runBase = round2(Math.min(last.debt, runBase + c.amount));
-      upcoming.push({ date: d, amount: c.amount, c, base: runBase, daily: reliefFor(d) ? 0 : dailyPenalty(runBase, termAt(terms, d + 1)) });
+      upcoming.push({ date: d, amount: c.amount, c, base: runBase, daily: reliefFor(d) || stoppedAt(d) ? 0 : dailyPenalty(runBase, termAt(terms, d + 1)), stopped: stoppedAt(d) });
     }));
     return { rows, upcoming, summary: {
       reportDate: R, debt: last.debt, base: last.base, notDue: round2(last.debt - last.base),
       penAccrued: last.penAccrued, penPaid, penDebt: last.penDebt,
       charged: round2(sumUpTo(charges, 'date', R)), paid: round2(sumUpTo(pays, 'date', R)),
-      dailyNow: reliefFor(R) ? 0 : dailyPenalty(last.base, termAt(terms, R + 1)), upcoming } };
+      dailyNow: reliefFor(R) || stoppedAt(R) ? 0 : dailyPenalty(last.base, termAt(terms, R + 1)), upcoming, penStop, stopped: stoppedAt(R) } };
   }
 
   root.PCEngine = { dayNumber, dn: dayNumber, ymd, daysInMonth, fmtD, fmtLong, fmtN, round2, r2: round2, addMonths, nextDayOfMonth, parseDate, parseNum, overlapDays,
