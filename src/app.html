@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ქირა და პირგასამტეხლო</title>
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--ink:#141b2b;--ink2:#344054;--muted:#667085;--line:#e4e7ec;--line2:#d0d5dd;--acc:#2f5bea;--acc2:#eef2fe;--accd:#2348c4;--ok:#127a45;--okb:#e3f5eb;--warn:#8a5a00;--warnb:#fdf3df;--err:#b42318;--errb:#fdecea;--due:#c0392b;--dueb:#fbe9e7;--nd:#b7791f;--ndb:#fff4dc;--th:#f1f3f7;--zebra:#fafbfc;--code:#f7f8fa;--cmt:#127a45;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--sh2:0 10px 28px rgba(16,24,40,.14);--c-case:#475467;--c-rent:#1f5fbf;--c-end:#b7791f;--c-pay:#18794a;--c-pen:#c0392b;--c-rel:#6b4bb8;--onacc:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101318;--card:#191d24;--ink:#e8ebf0;--ink2:#c9ced8;--muted:#98a2b3;--line:#2a303b;--line2:#3a4250;--acc:#7aa2ff;--acc2:#1b2540;--accd:#9bb8ff;--ok:#5cc98a;--okb:#15291e;--warn:#e8b45a;--warnb:#2d2416;--err:#ff8a80;--errb:#341b1a;--due:#ff8a7a;--dueb:#3a1f1c;--nd:#f0c060;--ndb:#33290f;--th:#222833;--zebra:#1d2129;--code:#151820;--cmt:#7fd6a2;--sh:0 1px 2px rgba(0,0,0,.4);--sh2:0 10px 28px rgba(0,0,0,.5);--c-case:#a3acbd;--c-rent:#7aa2ff;--c-end:#f0c060;--c-pay:#5cc98a;--c-pen:#ff8a7a;--c-rel:#b69cff;--onacc:#0d1530}}
+:root[data-theme="dark"]{--bg:#101318;--card:#191d24;--ink:#e8ebf0;--ink2:#c9ced8;--muted:#98a2b3;--line:#2a303b;--line2:#3a4250;--acc:#7aa2ff;--acc2:#1b2540;--accd:#9bb8ff;--ok:#5cc98a;--okb:#15291e;--warn:#e8b45a;--warnb:#2d2416;--err:#ff8a80;--errb:#341b1a;--due:#ff8a7a;--dueb:#3a1f1c;--nd:#f0c060;--ndb:#33290f;--th:#222833;--zebra:#1d2129;--code:#151820;--cmt:#7fd6a2;--sh:0 1px 2px rgba(0,0,0,.4);--sh2:0 10px 28px rgba(0,0,0,.5);--c-case:#a3acbd;--c-rent:#7aa2ff;--c-end:#f0c060;--c-pay:#5cc98a;--c-pen:#ff8a7a;--c-rel:#b69cff;--onacc:#0d1530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI","Noto Sans Georgian","BPG Arial",Sylfaen,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 14px;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btn.x{border:none;background:transparent;color:var(--muted);padding:2px 6px;font-size:16px}
+.btn.x:hover{color:var(--err)}
+.btn:disabled{opacity:.5;cursor:default}
+.sumbar{max-width:1280px;margin:0 auto;padding:0 20px 10px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--muted)}
+.sumbar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.flag{color:var(--warn);background:var(--warnb);border-radius:6px;padding:0 8px;font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:16px 20px 80px}
+main.wide{max-width:none}
+main.wide .doc,main.wide .repopts{max-width:none}
+.grid{display:grid;gap:14px}
+.grid>*,.card,.two>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card .sub{color:var(--muted);margin:0 0 12px;font-size:13.5px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:10px}
+.f{display:flex;flex-direction:column;gap:3px;min-width:150px}
+.f>span{font-size:12.5px;color:var(--muted)}
+.f.w{flex:1;min-width:240px}
+input[type=text],input[type=password],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:6px 9px;min-height:34px}
+input.bad{border-color:var(--err);background:var(--errb)}
+input.d{width:128px}
+input.n{width:130px;text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.choice{display:grid;gap:8px;margin:6px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:var(--acc2)}
+.opt input{margin-top:4px}
+.opt b{display:block}
+.opt small{color:var(--muted);display:block}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:1px 9px;background:var(--th);color:var(--muted)}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.no{background:var(--errb);color:var(--err)}.pill.q{background:var(--warnb);color:var(--warn)}
+.note{border-radius:9px;padding:10px 13px;margin:8px 0;font-size:13.5px}
+.note.info{background:var(--acc2)}
+.note.warn{background:var(--warnb);color:var(--warn)}
+.note.err{background:var(--errb);color:var(--err)}
+.note.ok{background:var(--okb);color:var(--ok)}
+table.ed{border-collapse:collapse;width:100%;font-size:13.5px}
+table.ed th{font-weight:600;text-align:left;color:var(--muted);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.ed td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.ed td.auto{color:var(--muted)}
+.edwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.edbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.stubbox{border:1px dashed var(--nd);background:var(--ndb);border-radius:10px;padding:12px 14px;margin:10px 0}
+.stubbox .big{font-size:18px;font-weight:700}
+.hide{display:none!important}
+details summary{cursor:pointer;color:var(--acc)}
+.ms{display:block;width:150px}
+.ms>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:6px 22px 6px 9px;min-height:34px;background:var(--card);color:var(--ink);font-size:13px;line-height:1.35;position:relative}
+.ms>summary::after{content:'▾';position:absolute;right:7px;top:7px;color:var(--muted)}
+.ms>summary::-webkit-details-marker{display:none}
+.ms[open]>summary{border-color:var(--acc)}
+.ms .msbox{position:fixed;z-index:60;border:1px solid var(--line);border-radius:8px;padding:4px 10px 6px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:320px;overflow:auto;min-width:200px}
+#libBody td{vertical-align:top}
+.ms .msbox label{display:flex;gap:6px;align-items:center;font-size:13px;padding:1px 0}
+.ms .msh{font-size:11.5px;color:var(--muted);margin:4px 0 1px}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}
+.tagpick label{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:2px 11px 2px 8px;font-size:13px;cursor:pointer;background:var(--card)}
+.tagpick label.on{border-color:var(--acc);background:var(--acc2)}
+.relgrp{border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.relgrp.on{border-color:var(--acc);background:var(--acc2)}
+.relgrp input{margin-top:4px}
+.relgrp ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.code{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:640px}
+.code .cm{color:var(--cmt)}
+.flow{margin:0;padding-left:20px}.flow li{margin:0 0 8px}
+.flow code{background:var(--th);border-radius:4px;padding:0 4px;font-size:12.5px}
+textarea.eng{min-height:560px;white-space:pre-wrap;font-size:12.5px;line-height:1.5}
+.lockrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.repopts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;max-width:1280px;margin:0 auto 12px}
+.repopts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+/* ------- თანამედროვე იერი ------- */
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+.top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(16,24,40,.02)}
+.topin{padding:10px 24px;gap:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:16.5px;letter-spacing:-.01em}
+.brand .logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:linear-gradient(135deg,#2f5bea,#6b4bb8);box-shadow:0 2px 6px rgba(47,91,234,.35)}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.tabs{background:var(--th);border-radius:11px;padding:3px;gap:2px}
+.tab{border:none;border-radius:8px;padding:6px 14px;color:var(--ink2);font-weight:500}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--sh);font-weight:600}
+.tools{gap:8px;align-items:center}
+.tgrp{display:flex;gap:4px;align-items:center}
+.tgrp+.tgrp{padding-left:8px;border-left:1px solid var(--line)}
+.btn{border:1px solid var(--line2);border-radius:9px;padding:7px 13px;font-weight:500;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn:hover{border-color:var(--line2);background:var(--th)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--th)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);box-shadow:0 1px 2px rgba(47,91,234,.3)}
+.btn.pri:hover{background:var(--accd);border-color:var(--accd)}
+.btn.out{border-color:var(--acc);color:var(--acc);background:var(--card)}
+.btn.out:hover{background:var(--acc2)}
+.btn.sm{padding:4px 10px;font-size:13px;border-radius:8px}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);outline-offset:1px}
+.sumbar{padding:2px 24px 12px;gap:8px;align-items:stretch;color:var(--muted)}
+.kpi{display:flex;flex-direction:column;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 13px;min-width:132px;box-shadow:var(--sh)}
+.kpi span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.kpi b{font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+.kpi.due b{color:var(--due)}.kpi.nd b{color:var(--nd)}.kpi.pen b{color:var(--c-pen)}
+.kpi.date{background:transparent;box-shadow:none;border-style:dashed}
+.sumbar .empty{align-self:center;font-size:13.5px}
+.flag{align-self:center;border-radius:8px;padding:3px 10px;font-size:12.5px}
+main{padding:20px 24px 96px}
+.grid{gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 22px 20px;box-shadow:var(--sh)}
+.card h2{font-size:16.5px;margin:0 0 4px;letter-spacing:-.01em;flex-wrap:wrap}
+.card .sub{margin:0 0 14px;max-width:900px}
+#dataView>section.card,#dataView>.two>section.card{border-left:4px solid var(--sc,var(--acc))}
+.num{width:28px;height:28px;background:var(--sc,var(--acc));font-weight:700}
+.sec-case{--sc:var(--c-case)}.sec-rent{--sc:var(--c-rent)}.sec-end{--sc:var(--c-end)}.sec-pay{--sc:var(--c-pay)}.sec-pen{--sc:var(--c-pen)}.sec-rel{--sc:var(--c-rel)}
+.st{display:inline-block;align-self:center;white-space:nowrap;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 10px;line-height:1.5;letter-spacing:.01em}
+.st:empty{display:none}
+.st.req{background:var(--errb);color:var(--err)}
+.st.done{background:var(--okb);color:var(--ok)}
+.st.opt{background:var(--th);color:var(--muted);font-weight:500}
+.st.auto{background:color-mix(in srgb,var(--c-rel) 14%,transparent);color:var(--c-rel)}
+.card h2 .st{margin-left:auto}
+.f>span{font-size:12.5px;color:var(--ink2);font-weight:500}
+.f>span.rq::after{content:' *';color:var(--err);font-weight:700}
+input[type=text],input[type=password],select,textarea{border:1px solid var(--line2);border-radius:9px;padding:7px 10px;min-height:38px;transition:border-color .12s,box-shadow .12s}
+input[type=text]:hover,select:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line2))}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+input::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.choice{gap:8px}
+.opt{border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.opt.on{border-color:var(--acc);background:var(--acc2)}
+.opt input{accent-color:var(--acc)}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:16px;height:16px}
+.note{border-radius:10px;padding:10px 14px;border-left:4px solid currentColor}
+.note.info{border-left-color:var(--acc)}
+/* არჩევითი ბლოკები (details) */
+.card details:not(.ms){margin-top:12px}
+.card details:not(.ms)>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;color:var(--ink2);font-size:13.5px;font-weight:500;padding:6px 12px 6px 10px;border:1px dashed var(--line2);border-radius:9px;background:transparent}
+.card details:not(.ms)>summary::-webkit-details-marker{display:none}
+.card details:not(.ms)>summary::before{content:'+';display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--th);color:var(--muted);font-weight:700;font-size:14px;line-height:1}
+.card details:not(.ms)>summary:hover{border-color:var(--acc);color:var(--acc)}
+.card details:not(.ms)[open]>summary{border-style:solid;border-color:var(--line);background:var(--th)}
+.card details:not(.ms)[open]>summary::before{content:'−';background:var(--acc);color:var(--onacc)}
+.card details:not(.ms)>summary .opttag{font-size:11px;color:var(--muted);font-weight:500}
+/* ცხრილები */
+.edwrap{border:1px solid var(--line);border-radius:11px;background:var(--card);width:fit-content;max-width:100%}
+table.ed{width:auto}
+table.ed th{background:var(--th);color:var(--ink2);padding:7px 8px;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}
+table.ed td{padding:4px 6px;border-bottom:1px solid var(--line)}
+table.ed tbody tr:last-child td{border-bottom:none}
+table.ed tbody tr:hover td{background:var(--zebra)}
+table.ed input[type=text],table.ed select{min-height:34px;border-color:transparent;background:transparent}
+table.ed input[type=text]:hover,table.ed select:hover{border-color:var(--line2);background:var(--card)}
+table.ed input[type=text]:focus,table.ed select:focus{border-color:var(--acc);background:var(--card)}
+table.ed input.bad{border-color:var(--err);background:var(--errb)}
+.edbar [data-add]{border-style:dashed;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line2))}
+.edbar [data-add]:hover{background:var(--acc2)}
+.btn.x{opacity:.55}.btn.x:hover{opacity:1;background:transparent}
+/* ჩამოსაშლელი არჩევა */
+.ms>summary{border-color:var(--line2);border-radius:9px;min-height:38px;padding:8px 26px 7px 10px}
+table.ed .ms>summary{min-height:34px;padding:6px 24px 5px 9px}
+.ms>summary::after{top:8px}
+.ms .msbox{border-radius:11px;box-shadow:var(--sh2);padding:6px 6px 8px}
+.ms .msbox label{padding:4px 8px;border-radius:7px;cursor:pointer}
+.ms .msbox label:hover{background:var(--th)}
+.ms .msh{padding:6px 8px 2px;text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;font-weight:600}
+.tagdd{width:auto;min-width:200px;max-width:420px}
+.chip{display:inline-block;font-size:12px;font-weight:500;border-radius:20px;padding:1px 9px;margin:0 4px 2px 0;background:color-mix(in srgb,var(--c-rel) 13%,transparent);color:var(--c-rel)}
+/* შეღავათების არჩევა */
+.relgrp{border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 10px;cursor:pointer;transition:border-color .12s,background .12s}
+.relgrp:hover{border-color:color-mix(in srgb,var(--c-rel) 45%,var(--line))}
+.relgrp.on{border-color:var(--c-rel);background:color-mix(in srgb,var(--c-rel) 7%,var(--card))}
+.relgrp input{accent-color:var(--c-rel)}
+.relhead{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.relgrp ul{list-style:none;padding-left:0;margin:6px 0 0}
+.relgrp li{padding:1px 0 1px 20px;position:relative}
+.relgrp li .mk{position:absolute;left:2px;font-weight:700}
+.relgrp .cnt{font-size:12.5px;color:var(--muted)}
+.relgrp li.on{color:var(--ink2)}.relgrp li.on .mk{color:var(--c-rel)}
+.relgrp li.off{color:var(--muted);opacity:.75}
+.relgrp li .why{font-size:12px}
+.pill{font-weight:500;padding:2px 10px}
+/* შემდეგი ნაბიჯი */
+.nextbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--acc2),color-mix(in srgb,var(--c-rel) 9%,var(--card)));border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-radius:14px;padding:14px 20px}
+.nextbar b{font-size:15px}
+.nextbar .muted{font-size:13px}
+.repopts{border-radius:14px}
+.lockrow .pill{font-size:12.5px}
+/* ------- რეპორტი ------- */
+.doc{background:#fff;color:#1a1f2b;border-radius:12px;border:1px solid var(--line);padding:28px 30px;max-width:1280px;margin:0 auto}
+.doc h1{font-size:20px;margin:0 0 4px;text-align:center}
+.doc .meta{text-align:center;color:#555;margin-bottom:16px}
+.doc h3{font-size:15px;margin:20px 0 8px;border-bottom:2px solid #1f5fbf;padding-bottom:3px;color:#1f3d73}
+.keyt{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:560px;max-width:900px}
+.keyt td{border:1px solid #cfd6e1;padding:6px 10px;vertical-align:top}
+.keyt td.l{background:#f3f6fb;font-weight:600}
+.keyt td.v{text-align:right;white-space:nowrap;font-weight:700;font-size:15px}
+.keyt td.s{color:#555;font-size:12.5px}
+.expl{margin:0;padding-left:20px}
+.expl li{margin:0 0 8px}
+.hl-due{background:#fbe2df;padding:0 3px;border-radius:3px}
+.hl-nd{background:#fff0c9;padding:0 3px;border-radius:3px}
+.rt{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.rt th{background:#e9eef6;border:1px solid #b9c3d3;padding:4px 5px;font-weight:600;vertical-align:middle;text-align:center;font-size:11.5px}
+.rt th.grp{background:#dbe4f2}
+.rt td{border:1px solid #cfd6e1;padding:3px 5px;vertical-align:top}
+.rt td.n{text-align:right;white-space:nowrap}
+.rt td.c{text-align:center;white-space:nowrap}
+.rt tr.yr td{background:#f1f4f9;font-weight:700;text-align:left}
+.rt tr.stub td{background:#fff4d6}
+.rt tr.due td{background:#fde4e0}
+.rt tr.rep td{background:#e4efe0;font-weight:600}
+.rt tr.fut td{color:#666;font-style:italic;background:#fafafa}
+.rt td.ev{min-width:220px}
+.rt td.per{white-space:normal;min-width:82px}.rt .nw{white-space:nowrap}
+#libBody input.d{width:100px}#libBody select{max-width:140px}#libBody th{white-space:normal;vertical-align:bottom}#libBody td{padding:3px 3px}
+@media (max-width:1600px){#libBody .ms{width:118px}#libBody input[data-c="name"]{min-width:118px!important}#libBody input[data-c="note"]{min-width:90px!important}#libBody input.d{width:90px}#libBody select{max-width:122px}}
+.rt td[title]{cursor:help}
+.tw{overflow-x:auto}
+.tl svg{width:100%;height:auto;display:block}
+.rt td.base{background:rgba(192,57,43,.06)}
+.rt .tag{display:inline-block;font-size:10.5px;border-radius:4px;padding:0 5px;margin-right:4px;font-style:normal;font-weight:600}
+.tag.t1{background:#1f5fbf;color:#fff}.tag.t2{background:#18794a;color:#fff}.tag.t3{background:#b7791f;color:#fff}.tag.t4{background:#c0392b;color:#fff}.tag.t5{background:#666;color:#fff}.tag.t6{background:#6b4bb8;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#444;margin:6px 0}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.chart svg{width:100%;height:auto;display:block}
+.sign{margin-top:24px;color:#444;font-size:13px}
+.small{font-size:11.5px;color:#555;margin-top:6px}
+@media (max-width:1500px){.doc{padding:22px 16px}.rt td.ev{min-width:190px}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff}
+  .top,.noprint,#dataView,#libView,#logicView{display:none!important}
+  main{padding:0;max-width:none}
+  .doc{border:none;padding:0;max-width:none}
+  .rt{font-size:10px}
+  .tw{overflow:visible}
+  .rt tr{page-break-inside:avoid}
+  .rt thead{display:table-header-group}
+  h3{page-break-after:avoid}
+  .chart{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="topin">
+    <div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></span><span>ქირა და პირგასამტეხლო<small>დავალიანების და პირგასამტეხლოს გაანგარიშება</small></span></div>
+    <div class="tabs"><button class="tab on" data-tab="data">1. მონაცემები</button><button class="tab" data-tab="report">2. რეპორტი</button><button class="tab" data-tab="lib">შეღავათები</button><button class="tab" data-tab="logic">ლოგიკა</button></div>
+    <div class="tools">
+      <div class="tgrp"><button class="btn ghost" id="bNew" title="ყველა ველის გასუფთავება">ახალი საქმე</button>
+      <button class="btn ghost" id="bOpen" title="ადრე შენახული საქმის გახსნა">გახსნა</button>
+      <button class="btn ghost" id="bSave" title="საქმის შენახვა ფაილად, რომ მერე ისევ გახსნა">შენახვა</button>
+      <button class="btn ghost" id="bImport" title="ძველი „ქირა და პირგასამტეხლო.xlsb“ ფაილიდან მონაცემების გადმოტანა">ძველი ექსელიდან</button>
+      </div><div class="tgrp"><button class="btn out" id="bXlsx" title="რეპორტი ექსელში (მზა რიცხვებით)">ექსელი</button>
+      <button class="btn" id="bCheck" title="ექსელი ფორმულებით: ექსელი თვითონ თვლის და ადარებს ამ პროგრამის შედეგს">შესამოწმებელი ექსელი</button>
+      <button class="btn pri" id="bPrint">PDF / ბეჭდვა</button></div>
+    </div>
+  </div>
+  <div class="sumbar" id="sumbar"></div>
+</div>
+<input type="file" id="fOpen" accept=".json,application/json" class="hide">
+<input type="file" id="fImport" accept=".xlsb,.xlsx,.xlsm,.xls" class="hide">
+<input type="file" id="fLib" accept=".json,application/json" class="hide">
+<main>
+<div id="dataView" class="grid">
+
+  <section class="card sec-case">
+    <h2><span class="num">1</span>საქმე<span class="st" id="st-s1"></span></h2>
+    <p class="sub"><span style="color:var(--err);font-weight:700">*</span> აუცილებელი ველია. სათაურის ველები რეპორტში ჩანს. ხელშეკრულების ტიპი, თეგები და გაფორმების თარიღი საჭიროა, რომ პროგრამამ თვითონ გაარკვიოს, რომელი შეღავათი ვრცელდება.</p>
+    <div class="row">
+      <label class="f w"><span>მოიჯარე / მოსარგებლე</span><input type="text" data-k="case.lessee" placeholder="მაგ.: შპს „...“"></label>
+      <label class="f w"><span>ხელშეკრულება</span><input type="text" data-k="case.contract" placeholder="მაგ.: №12, 09.12.2022"></label>
+      <label class="f w"><span>ქონება</span><input type="text" data-k="case.object" placeholder="მისამართი / საკადასტრო კოდი"></label>
+    </div>
+    <div class="row">
+      <label class="f"><span>ხელშეკრულების ტიპი</span><select data-k="case.ctype" id="ctypeSel"></select></label>
+      <div class="f"><span>თეგები</span><details class="ms tagdd" id="caseTagsDd"><summary></summary><div class="msbox" id="caseTags"></div></details></div>
+      <label class="f"><span>გაფორმების თარიღი</span><input type="text" class="d" data-k="case.signed" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+      <label class="f"><span class="rq">საანგარიშო თარიღი</span><span style="display:flex;gap:6px"><input type="text" class="d" data-k="case.reportDate" data-t="date" placeholder="დდ.თთ.წწწწ"><button class="btn sm" id="bToday" type="button">დღეს</button></span></label>
+      <div class="muted" style="font-size:13px;max-width:420px">საანგარიშო თარიღი არის დღე, რომლის მდგომარეობითაც ითვლება ყველაფერი (ჩათვლით).</div>
+    </div>
+
+  </section>
+
+  <section class="card sec-rent">
+    <h2><span class="num">2</span>ქირის გრაფიკი<span class="st" id="st-s2"></span></h2>
+    <p class="sub">რა თანხა როდის უნდა გადაეხადა. ყველაზე მარტივია ავტომატური გრაფიკი: შეიყვან ხელშეკრულების პირობებს და თარიღებს თვითონ დაითვლის.</p>
+    <div class="choice" id="modeChoice">
+      <label class="opt"><input type="radio" name="mode" value="auto"><span><b>ავტომატურად, ხელშეკრულების პირობებიდან</b><small>წლიური ქირა, პერიოდულობა, გადახდის ვადა. შეღავათებსა და ბოლო არასრულ პერიოდს თვითონ დაითვლის.</small></span></label>
+      <label class="opt"><input type="radio" name="mode" value="manual"><span><b>ხელით: თარიღები და თანხები</b><small>როცა გრაფიკი არასტანდარტულია. შეგიძლია ექსელიდან ჩასვა ორი სვეტი: თარიღი და თანხა.</small></span></label>
+    </div>
+    <div id="autoBox">
+      <div class="row">
+        <label class="f"><span class="rq">ქირის დარიცხვის დაწყება</span><input type="text" class="d" data-k="gen.start" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+        <label class="f"><span>გადახდის პერიოდულობა</span><select data-k="gen.periodMonths"><option value="1">ყოველთვიურად</option><option value="2">2 თვეში ერთხელ</option><option value="3">კვარტალურად (3 თვე)</option><option value="6">6 თვეში ერთხელ</option><option value="12">წელიწადში ერთხელ</option></select></label>
+        <label class="f"><span>როდის იხდის</span><select data-k="gen.timing"><option value="arrears">პერიოდის ბოლოს (გასული პერიოდისთვის)</option><option value="advance">პერიოდის დასაწყისში (წინასწარ)</option></select></label>
+        <label class="f"><span>გადახდის ვადა</span><select data-k="gen.dueMode"><option value="offset">პერიოდის ბოლოს / დასაწყისს + N დღე</option><option value="dom">ყოველი თვის X რიცხვი</option></select></label>
+        <label class="f dueOff"><span>N, დღე</span><input type="text" class="n" style="width:90px" data-k="gen.dueOffset" data-t="int" placeholder="0"></label>
+        <label class="f dueDom"><span>X, თვის რიცხვი</span><input type="text" class="n" style="width:90px" data-k="gen.dueDay" data-t="int" placeholder="5"></label>
+      </div>
+      <div class="muted dueDom" style="font-size:13px;margin:-4px 0 10px">მაგ. X = 5: ყოველი პერიოდის ქირა გადასახდელია პერიოდის ბოლოს (ან დასაწყისის) მომდევნო 5 რიცხვში, ხელშეკრულების გაფორმების თარიღის მიუხედავად.</div>
+      <details style="margin:-2px 0 10px"><summary>პირველი პერიოდი არასრულია? (მაგ. ქირა კალენდარული თვეებით)</summary>
+        <div class="row" style="margin-top:8px"><label class="f"><span>პირველი სრული პერიოდის დასაწყისი</span><input type="text" class="d" data-k="gen.anchor" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+        <div class="muted" style="max-width:560px;font-size:13px">მაგ.: დარიცხვა იწყება 15.03-ს, ქირა კი კალენდარული თვეებით ითვლება. მაშინ აქ ჩაწერე 01.04. პირველი არასრული პერიოდის ქირა პროპორციულად დაითვლება.</div></div>
+      </details>
+      <div class="f" style="margin-bottom:6px"><span class="rq">წლიური ქირა <span class="muted">(ქირა თუ შეიცვალა, დაამატე სტრიქონი იმ თარიღით, საიდანაც შეიცვალა)</span></span></div>
+      <div id="tRents"></div>
+    </div>
+    <div id="manualBox">
+      <div id="tCharges"></div>
+    </div>
+    <details id="extraBox" style="margin-top:10px"><summary>დამატებითი დარიცხვები (გრაფიკის გარდა) <span class="opttag">· არჩევითი</span></summary><div style="margin-top:8px" id="tExtra"></div></details>
+    <div id="genMsg"></div>
+    <details id="genPreview" style="margin-top:10px"><summary>შედგენილი გრაფიკის ნახვა</summary><div style="margin-top:8px" id="genTable"></div></details>
+  </section>
+
+  <section class="card sec-end">
+    <h2><span class="num">3</span>სარგებლობის შეწყვეტა და ბოლო არასრული პერიოდი<span class="st" id="st-s3"></span></h2>
+    <p class="sub">შეწყვეტის დღეს წყდება ქირის დარიცხვა. პირგასამტეხლო ამის მერეც ირიცხება, სრულ გადახდამდე.</p>
+    <div class="row">
+      <label class="f"><span>სტატუსი</span><select data-k="end.type"><option value="none">არ შეწყვეტილა (ქირა ირიცხება საანგარიშო თარიღამდე)</option><option value="early">ხელშეკრულება შეწყდა ვადამდე</option><option value="expiry">ხელშეკრულების ვადა ამოიწურა</option></select></label>
+      <label class="f endOn"><span class="rq">შეწყვეტის თარიღი</span><input type="text" class="d" data-k="end.date" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+    </div>
+    <div class="endOn">
+      <div class="f" style="margin-bottom:4px"><span>დღეების დათვლა:</span></div>
+      <div class="choice" id="dcChoice">
+        <label class="opt"><input type="radio" name="dayCount" value="standard"><span><b>პერიოდის პირველი დღე არ ითვლება, შეწყვეტის დღე ითვლება</b><small>სამოქალაქო კოდექსი, მუხ. 122–123. მაგ. 09.06 – 16.10 = 129 დღე (10.06-დან 16.10-ის ჩათვლით). ასე ითვლიდა ძველი ფაილიც.</small></span></label>
+        <label class="opt"><input type="radio" name="dayCount" value="both"><span><b>ორივე დღე ითვლება</b><small>+1 დღე: 09.06 – 16.10 = 130 დღე.</small></span></label>
+      </div>
+    </div>
+    <div id="manualStub" class="endOn">
+      <div class="note info">გრაფიკი ხელით შეგყავს, ამიტომ ბოლო არასრული პერიოდისთვის ეს ორი თარიღი და ქირა თვითონ მიუთითე:</div>
+      <div class="row">
+        <label class="f"><span>ბოლო გადახდის ვადა შეწყვეტამდე</span><input type="text" class="d" data-k="end.mStart" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+        <label class="f"><span>მომდევნო გადახდის ვადა ხელშეკრულებით</span><input type="text" class="d" data-k="end.mNatural" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+        <label class="f"><span>სრული პერიოდის ქირა</span><input type="text" class="n" data-k="end.mFullRent" data-t="num"></label>
+        <label class="f"><span>წლიური ქირა (თუ 365-ით ითვლი)</span><input type="text" class="n" data-k="end.mAnnual" data-t="num"></label>
+      </div>
+    </div>
+    <div class="endOn">
+      <div class="f" style="margin-bottom:4px"><span>არასრული პერიოდის ქირა ითვლება:</span></div>
+      <div class="choice" id="methodChoice">
+        <label class="opt"><input type="radio" name="method" value="period"><span><b>სრული პერიოდის ქირა ÷ ამ პერიოდის დღეები × გამოყენებული დღეები</b><small>მაგ.: 6 თვის ქირა ÷ 183 დღე × 129 დღე</small></span></label>
+        <label class="opt"><input type="radio" name="method" value="annual365"><span><b>წლიური ქირა ÷ 365 × გამოყენებული დღეები</b><small>მაგ.: 29 724 ÷ 365 × 129</small></span></label>
+      </div>
+      <div id="endMsg"></div>
+      <div id="stubBox"></div>
+      <div id="ruleBox">
+        <div class="f" style="margin-bottom:4px"><span>ბოლო არასრული პერიოდის ქირაზე პირგასამტეხლო იწყება:</span></div>
+        <div class="choice" id="ruleChoice">
+          <label class="opt"><input type="radio" name="rule" value="earlier"><span><b>ხელშეკრულებით მომდევნო ვადიდან ან წერილობითი ვადიდან, რომელიც უფრო ადრე დადგება</b><small>თუ ბუნებრივ ვადამდე ცოტა რჩება, ის მოქმედებს. თუ თვეებია, წერილობითი ვადა.</small></span></label>
+          <label class="opt"><input type="radio" name="rule" value="natural"><span><b>ხელშეკრულებით მომდევნო გადახდის ვადიდან</b><small>იმ დღიდან, როცა ამ პერიოდის ქირა ჩვეულებრივ უნდა გადაეხადა.</small></span></label>
+          <label class="opt"><input type="radio" name="rule" value="written"><span><b>წერილობით განსაზღვრული ვადიდან</b><small>შეტყობინების ჩაბარებიდან N თვეში ან N დღეში.</small></span></label>
+          <label class="opt"><input type="radio" name="rule" value="manual"><span><b>ჩემ მიერ მითითებული თარიღიდან</b><small>სხვა საფუძვლით დადგენილი ვადა.</small></span></label>
+          <label class="opt"><input type="radio" name="rule" value="immediate"><span><b>შეწყვეტის დღიდანვე</b><small>ძველი მიდგომა. არ გირჩევ, რადგან მოიჯარემ ამ დღეს თანხა ჯერ არ იცის.</small></span></label>
+        </div>
+        <div class="row" id="noticeRow">
+          <label class="f"><span>წერილის/ბრძანების ჩაბარების თარიღი</span><input type="text" class="d" data-k="end.noticeDate" data-t="date" placeholder="დდ.თთ.წწწწ"></label>
+          <label class="f"><span>გადახდის ვადა, N</span><input type="text" class="n" style="width:90px" data-k="end.noticeN" data-t="int"></label>
+          <label class="f"><span>ერთეული</span><select data-k="end.noticeUnit"><option value="months">თვე</option><option value="days">დღე</option></select></label>
+        </div>
+        <div class="row" id="manualDueRow"><label class="f"><span>გადახდის ვადა</span><input type="text" class="d" data-k="end.manualDue" data-t="date" placeholder="დდ.თთ.წწწწ"></label></div>
+        <div id="ruleResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card sec-pay">
+      <h2><span class="num">4</span>გადახდილი ქირა<span class="st" id="st-s4"></span></h2>
+      <p class="sub">ყველა გადახდა, რაც ქირის დასაფარად შევიდა. ჯერ ყველაზე ძველ დავალიანებას ფარავს.</p>
+      <div id="tPays"></div>
+    </section>
+    <section class="card sec-pay">
+      <h2><span class="num">5</span>გადახდილი პირგასამტეხლო<span class="st" id="st-s5"></span></h2>
+      <p class="sub">თანხები, რომლებიც პირგასამტეხლოს დასაფარად შევიდა (ცალკე, ქირისგან დამოუკიდებლად).</p>
+      <div id="tPen"></div>
+    </section>
+  </div>
+
+  <section class="card sec-pen">
+    <h2><span class="num">6</span>პირგასამტეხლოს პირობები<span class="st" id="st-s6"></span></h2>
+    <div class="choice" id="ptypeChoice" style="grid-template-columns:1fr 1fr">
+      <label class="opt"><input type="radio" name="ptype" value="pct"><span><b>ვადამოსული თანხის X % დღეში</b><small>მაგ. 0.1% ყოველ ვადაგადაცილებულ დღეზე</small></span></label>
+      <label class="opt"><input type="radio" name="ptype" value="fixed"><span><b>ფიქსირებული თანხა დღეში</b><small>დავალიანების ოდენობის მიუხედავად</small></span></label>
+    </div>
+    <div class="row">
+      <label class="f pPct"><span class="rq">X, % დღეში</span><input type="text" class="n" data-k="penalty.rate" data-t="num"></label>
+      <label class="f pPct"><span>მინიმუმი დღეში, ლარი (თუ აქვს)</span><input type="text" class="n" data-k="penalty.minDaily" data-t="num"></label>
+      <label class="f pFix"><span class="rq">თანხა დღეში, ლარი</span><input type="text" class="n" data-k="penalty.fixed" data-t="num"></label>
+    </div>
+    <details id="penChBox"><summary>პირობები შეიცვალა რომელიმე თარიღიდან? (მაგ. 0.05% და მინიმუმის გაუქმება)</summary>
+      <div class="muted" style="font-size:13px;margin:8px 0 6px">ყოველი სტრიქონი არის ახალი პირობა მითითებული დღიდან (ჩათვლით). ცარიელი ველი = 0, ანუ მინიმუმის გაუქმებისთვის მინიმუმის ველი ცარიელი დატოვე.</div>
+      <div id="tPenCh"></div>
+    </details>
+  </section>
+
+  <section class="card sec-rel">
+    <h2><span class="num">7</span>შეღავათები<span class="st" id="st-s7"></span></h2>
+    <p class="sub">შეღავათების ბიბლიოთეკა (კოვიდი და სხვა) ცალკე ჩანართშია. აქ ჩანს, რომელი ვრცელდება ამ საქმეზე. ავტომატურად ირჩევა ხელშეკრულების სახისა და გაფორმების თარიღის მიხედვით; საჭიროებისას ხელით შეცვალე.</p>
+    <div id="relPick"></div>
+    <details id="relCaseBox" style="margin-top:6px"><summary>მხოლოდ ამ საქმის შეღავათი (ბიბლიოთეკაში რომ არ არის) <span class="opttag">· არჩევითი</span></summary><div style="margin-top:8px" id="tRelCase"></div></details>
+    <div id="relMsg"></div>
+  </section>
+  <div class="nextbar"><div><b>შემდეგი ნაბიჯი: რეპორტი</b><div class="muted">ციფრები ზედა ზოლში უკვე ჩანს. რეპორტში ნახავ სრულ გაანგარიშებას და იქიდან გადმოწერ PDF-ს ან ექსელს.</div></div><button class="btn pri" type="button" id="bToReport">რეპორტის ნახვა →</button></div>
+</div>
+
+<div id="reportView" class="hide">
+  <div class="card repopts noprint" id="repOpts"><b>რეპორტში დამატებით ჩართე:</b>
+    <label><input type="checkbox" data-k="report.explain"> განმარტება</label>
+    <label><input type="checkbox" data-k="report.schema"> შეწყვეტის სქემა</label>
+    <label><input type="checkbox" data-k="report.chart"> დავალიანების დინამიკა</label>
+    <label><input type="checkbox" data-k="report.schedule"> ქირის გრაფიკი (დანართი)</label>
+    <label><input type="checkbox" data-k="report.footnote"> შენიშვნა დღეების დათვლაზე</label>
+    <label><input type="checkbox" data-k="report.sign"> „მოამზადა“ და თარიღი</label>
+    <span class="muted" style="font-size:13px">ნაგულისხმევად რეპორტში მხოლოდ ძირითადი თანხები და გაანგარიშებაა.</span>
+  </div>
+  <div class="doc" id="doc"></div>
+</div>
+
+<div id="libView" class="hide grid">
+  <section class="card">
+    <h2>შეღავათების ბიბლიოთეკა</h2>
+    <p class="sub">აქ ინახება ყველა საშეღავათო პერიოდი, რომელიც შეიძლება სხვადასხვა საქმეს შეეხოს. ერთი დასახელების სტრიქონები ერთ ჯგუფს ქმნის (მაგ. კოვიდის სამი ეტაპი). ბიბლიოთეკა ინახება თვითონ ამ HTML ფაილში: შეცვლის შემდეგ დააჭირე „ფაილში შენახვა“.</p>
+    <ul class="muted" style="font-size:13px;margin:0 0 10px;padding-left:18px">
+      <li><b>ქირა</b>: „თავისუფლდება“ ნიშნავს, რომ ამ დღეების ქირა საერთოდ არ ირიცხება. „გადავადდება“ ნიშნავს, რომ ირიცხება, მაგრამ გადასახდელია „გადავადება სადამდე“ თარიღზე და მანამდე პირგასამტეხლო მასზე არ ირიცხება.</li>
+      <li><b>პირგასამტეხლო</b>: „თავისუფლდება“ ნიშნავს, რომ ამ დღეებში პირგასამტეხლო არ ირიცხება არცერთ თანხაზე.</li>
+      <li><b>ვის ეხება</b>: „ვრცელდება მხოლოდ“ თუ შევსებულია, შეღავათი ეხება მხოლოდ იმ საქმეს, რომელსაც მონიშნული ტიპი ან მონიშნული თეგებიდან ერთი მაინც აქვს. „არ ვრცელდება“ ნიშნავს, რომ ასეთი ტიპის ან თეგის მქონე საქმეს არ ეხება, „ვრცელდება მხოლოდ“-ში რაც არ უნდა ეწეროს. ორივე ცარიელია = ყველას ეხება. „გაფორმებული ...-მდე“ ნიშნავს, რომ ამ დღიდან გაფორმებულ ხელშეკრულებებზე აღარ ვრცელდება. პირობები თითო სტრიქონზე ცალკე მოწმდება, ამიტომ ერთი ჯგუფის ეტაპებს შეიძლება სხვადასხვა ზღვარი ჰქონდეს.</li>
+      <li>თარიღები ორივე ჩათვლით.</li>
+    </ul>
+    <div class="lockrow" id="libLock"></div>
+    <div id="libBody" style="margin-top:10px"></div>
+  </section>
+  <div class="two">
+  <section class="card">
+    <h2>ხელშეკრულების ტიპები</h2>
+    <p class="sub">სია, საიდანაც „საქმე“ ნაწილში ხელშეკრულების ტიპი ირჩევა (ერთი).</p>
+    <div id="typesBody"></div>
+  </section>
+  <section class="card">
+    <h2>თეგები</h2>
+    <p class="sub">მოკლე აღნიშვნები საქმისთვის, ერთზე მეტიც შეიძლება (მაგ. ღია კაფე, გარე რეკლამა). შეღავათის „ვრცელდება / არ ვრცელდება“ ველებში ტიპებთან ერთად ირჩევა.</p>
+    <div id="tagsBody"></div>
+  </section>
+  </div>
+  <section class="card">
+    <div class="edbar" style="margin:0">
+      <button class="btn pri" id="bLibSave">ფაილში შენახვა</button>
+      <button class="btn" id="bLibExport">ბიბლიოთეკის ექსპორტი (JSON)</button>
+      <button class="btn" id="bLibImport">ბიბლიოთეკის იმპორტი</button>
+      <span id="libStatus" class="muted" style="font-size:13px"></span>
+    </div>
+  </section>
+</div>
+
+<div id="logicView" class="hide grid">
+  <section class="card">
+    <h2>როგორ ითვლის: მოკლედ</h2>
+    <p class="sub">ეს არის ქვემოთ მოცემული კოდის შინაარსი უბრალო ენით. ფრჩხილებში ფუნქციის სახელია, რომ კოდში მარტივად იპოვო.</p>
+    <ol class="flow">
+      <li><b>ქირის გრაფიკი</b> (<code>genSchedule</code>). დარიცხვის დაწყებიდან ყოველ N თვეში იწყება ახალი პერიოდი. პერიოდის ქირა = წლიური × N / 12. ქირა თუ შუა პერიოდში შეიცვალა, დღეების პროპორციით (<code>periodRent</code>). გადახდის ვადა = პერიოდის ბოლო (ან დასაწყისი) + N დღე, ან მომდევნო თვის X რიცხვი (<code>dueDateFor</code>).</li>
+      <li><b>ქირის შეღავათი</b> (<code>reliefDays</code>). ითვლის, პერიოდის რამდენი დღე ემთხვევა შეღავათს. „თავისუფლდება“: ეს დღეები ქირიდან აკლდება. „გადავადდება“: ამ დღეების ქირა ცალკე თანხად ირიცხება, გადავადების თარიღის ვადით.</li>
+      <li><b>ბოლო არასრული პერიოდი</b>. შეწყვეტის დღეს ქირის დარიცხვა წყდება. ბოლო ვადიდან შეწყვეტამდე დღეების ქირა = სრული პერიოდის ქირა ÷ ამ პერიოდის დღეები × გამოყენებული დღეები (ან წლიური ÷ 365 × დღეები). დღეები = შეწყვეტის თარიღი − ბოლო ვადა (სსკ 122: პირველი დღე არ ითვლება, ბოლო ითვლება).</li>
+      <li><b>ბოლო პერიოდის ქირის ვადა</b> (<code>stubDue</code>). ხელშეკრულებით მომდევნო ვადა, წერილობითი ვადა (ჩაბარება + N თვე/დღე, <code>writtenDeadline</code>) ან რომელიც ადრე დადგება. ეს თანხა დავალიანებაში შეწყვეტის დღეს შედის, მაგრამ ვადამოსულად ამ ვადის შემდეგ ხდება.</li>
+      <li><b>პირგასამტეხლოს პირობა</b> (<code>termAt</code>, <code>dailyPenalty</code>). ყოველ დღეზე მოქმედებს ის პირობა, რომელიც იმ დღისთვის ბოლოს დაიწყო. დღიური = ვადამოსული × X% (მაგრამ არანაკლებ მინიმუმისა), ან ფიქსირებული თანხა.</li>
+      <li><b>მთავარი გამოთვლა</b> (<code>calculate</code>). ყოველ მოვლენის თარიღზე (ვადა, გადახდა, შეწყვეტა, შეღავათის დასაწყისი/დასასრული): დავალიანება = დარიცხული − გადახდილი; ვადამოსული = ის, რისი ვადაც დადგა − გადახდილი. ორ თარიღს შორის პირგასამტეხლო = დღიური (წინა თარიღის ვადამოსულზე) × დღეები, დამრგვალებული თეთრამდე. შეღავათის დღეებში 0.</li>
+      <li><b>საანგარიშო თარიღის შემდეგ</b>. თუ რაღაც თანხის ვადა ჯერ არ დამდგარა, პროგრამა აჩვენებს, რა თარიღიდან რამდენი იქნება დღიური პირგასამტეხლო.</li>
+    </ol>
+    <div class="note info">ყველაზე საიმედო შემოწმება: ზედა ღილაკი „შესამოწმებელი ექსელი“. ის ქმნის ექსელს, რომელშიც იგივე წესები ექსელის ფორმულებითაა დაწერილი, ამ კოდისგან დამოუკიდებლად, და პირველ ფურცელზე ადარებს ორივე შედეგს.</div>
+  </section>
+  <section class="card">
+    <h2>კოდი <span id="engState" class="pill"></span></h2>
+    <p class="sub">ეს არის ზუსტად ის კოდი, რომლითაც პროგრამა ითვლის. მწვანე ტექსტი განმარტებაა. სატესტო რედაქტირება პაროლითაა დაკეტილი.</p>
+    <div class="lockrow" id="engLock"></div>
+    <div id="engEdit" class="hide" style="margin-top:10px">
+      <div class="note warn">სატესტო რეჟიმი. ცვლილება ჯერ „გამოცდით“ ამოქმედდება მხოლოდ ამ ფანჯარაში. ფაილში ჩასაწერად დააჭირე „ფაილში შენახვა“. შეცვლილ ლოგიკაზე ზედა ზოლში გაფრთხილება ჩანს.</div>
+      <textarea id="engText" class="eng" spellcheck="false"></textarea>
+      <div class="edbar">
+        <button class="btn pri" id="bEngTry">გამოცდა (ამ ფანჯარაში)</button>
+        <button class="btn" id="bEngSave">ფაილში შენახვა</button>
+        <button class="btn" id="bEngReset">ქარხნულის აღდგენა</button>
+        <span id="engMsg" style="font-size:13px"></span>
+      </div>
+    </div>
+    <div id="engView" class="code" style="margin-top:10px"></div>
+  </section>
+</div>
+</main>
+
+<script>/*LIBS*/</script>
+<script id="lib-data" type="application/json">/*LIBDATA*/</script>
+<script id="engine-src" type="text/plain">/*ENGINE*/</script>
+<script id="engine-factory" type="text/plain">/*ENGINE*/</script>
+<script>
+(function(){
+'use strict';
+// ფაილის საწყისი ტექსტი: საჭიროა, რომ ბიბლიოთეკა და ლოგიკა თვითონ ამ ფაილში ჩაიწეროს
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- ძრავა (ლოგიკა) ----------
+const ENG_FACTORY=$('#engine-factory').textContent;
+let ENGINE_TXT=$('#engine-src').textContent;
+function loadEngine(txt){ const box={}; new Function('window',txt)(box); const e=box.PCEngine; if(!e||typeof e.calculate!=='function'||typeof e.genSchedule!=='function') throw new Error('კოდი PCEngine-ს ვერ ქმნის'); return e; }
+let E, engErr=null;
+try{ E=loadEngine(ENGINE_TXT); }catch(err){ engErr=err.message; E=loadEngine(ENG_FACTORY); }
+const N=x=>E.fmtN(x), D=x=>E.fmtD(x), pd=v=>E.parseDate(v), pn=v=>E.parseNum(v);
+const engModified=()=>ENGINE_TXT.trim()!==ENG_FACTORY.trim();
+
+// ---------- ბიბლიოთეკა ----------
+let LIB; try{ LIB=JSON.parse($('#lib-data').textContent); }catch(e){ LIB={types:[],reliefs:[],pw:''}; }
+// ძველი ველები (types/exclude) → incl/excl
+function migLib(L){ L.types=L.types||[]; L.tags=L.tags||[]; L.reliefs=L.reliefs||[];
+  L.reliefs.forEach(r=>{ if(r.incl==null) r.incl=r.types||''; if(r.excl==null) r.excl=r.exclude||''; delete r.types; delete r.exclude; }); return L; }
+migLib(LIB);
+let libDirty=false, engDirty=false, unlocked=false;
+function hash(s){ s='pc:'+s; let h1=0xdeadbeef,h2=0x41c6ce57; for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);} h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+
+// ---------- საქმის მონაცემები ----------
+const KEY='pc-case-v2';
+function blank(){return {
+  case:{lessee:'',contract:'',object:'',ctype:'',tags:[],signed:'',reportDate:E.fmtD(todayN())},
+  mode:'auto',
+  gen:{start:'',anchor:'',periodMonths:'6',timing:'arrears',dueMode:'offset',dueOffset:'0',dueDay:'',rents:[{from:'',annual:''}]},
+  end:{type:'none',date:'',dayCount:'standard',method:'period',rule:'earlier',noticeDate:'',noticeN:'1',noticeUnit:'months',manualDue:'',mStart:'',mNatural:'',mFullRent:'',mAnnual:''},
+  charges:[{due:'',amount:'',note:''}], extra:[{date:'',due:'',amount:'',note:''}],
+  payments:[{date:'',amount:'',note:''}], penPayments:[{date:'',amount:'',note:''}],
+  penalty:{type:'pct',rate:'0.1',minDaily:'',fixed:''},
+  penChanges:[{from:'',type:'pct',rate:'',minDaily:'',fixed:''}],
+  reliefPick:{}, reliefsCase:[{name:'',from:'',to:'',rent:'none',deferTo:'',pen:'exempt'}],
+  report:{explain:false,schema:false,chart:false,schedule:false,footnote:false,sign:false}
+};}
+function todayN(){const t=new Date();return E.dn(t.getFullYear(),t.getMonth()+1,t.getDate());}
+function merge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else a[k]=b[k];}return a;}
+// ძველი (v1) საქმის ფაილის გადაყვანა ახალ ფორმატზე
+function migrate(j){
+  if(j&&j.end){ if(j.end.noticeDays!=null&&j.end.noticeN==null){ j.end.noticeN=String(j.end.noticeDays); j.end.noticeUnit='days'; } delete j.end.noticeDays;
+    if(j.end.countEndDay!=null&&j.end.dayCount==null) j.end.dayCount=j.end.countEndDay?'both':'standard'; delete j.end.countEndDay; }
+  if(j&&Array.isArray(j.reliefs)){ const rr=j.reliefs.filter(r=>r.from||r.to).map(r=>({name:r.note||'შეღავათი',from:r.from,to:r.to,rent:'none',deferTo:'',pen:'exempt'})); if(rr.length) j.reliefsCase=rr; delete j.reliefs; }
+  const o=merge(blank(),j||{}); if(!Array.isArray(o.case.tags)) o.case.tags=[];
+  const ct=(o.case.ctype||'').trim();
+  if(ct&&!LIB.types.some(t=>t.name===ct)&&LIB.tags.some(t=>t.name===ct)){ if(!o.case.tags.includes(ct)) o.case.tags.push(ct); o.case.ctype=''; }
+  return o;
+}
+let S=blank();
+try{ const j=localStorage.getItem(KEY)||localStorage.getItem('pc-case-v1'); if(j) S=migrate(JSON.parse(j)); }catch(e){}
+function getK(path){return path.split('.').reduce((o,k)=>o&&o[k],S);}
+function setK(path,v){const ks=path.split('.');let o=S;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks[ks.length-1]]=v;}
+
+// ---------- ველების მიბმა ----------
+function renderTypeOptions(){
+  const sel=$('#ctypeSel'); const names=LIB.types.map(t=>t.name).filter(Boolean);
+  if(S.case.ctype&&!names.includes(S.case.ctype)) names.push(S.case.ctype);
+  sel.innerHTML='<option value="">— აირჩიე —</option>'+names.map(n=>'<option>'+esc(n)+'</option>').join('');
+  sel.value=S.case.ctype||'';
+  if(!Array.isArray(S.case.tags)) S.case.tags=[];
+  const dd=$('#caseTagsDd'), tb=$('#caseTags'), sm=dd.querySelector('summary'), tn=LIB.tags.map(t=>String(t.name||'').trim()).filter(Boolean);
+  S.case.tags.forEach(t=>{ if(!tn.includes(t)) tn.push(t); });
+  const paint=()=>{ sm.innerHTML=S.case.tags.length?S.case.tags.map(t=>'<span class="chip">'+esc(t)+'</span>').join(''):'<span class="muted">არცერთი</span>'; };
+  tb.innerHTML=tn.length?tn.map((n,i)=>'<label><input type="checkbox" data-tag="'+i+'"'+(S.case.tags.includes(n)?' checked':'')+'>'+esc(n)+'</label>').join(''):'<span class="muted" style="font-size:13px">თეგების სია ცარიელია (იხ. „შეღავათები“ ჩანართი).</span>';
+  tb.querySelectorAll('[data-tag]').forEach(cb=>cb.onchange=()=>{ const n=tn[+cb.dataset.tag]; S.case.tags=S.case.tags.filter(x=>x!==n); if(cb.checked) S.case.tags.push(n); S.case.tags.sort((a,b)=>tn.indexOf(a)-tn.indexOf(b)); paint(); refresh(); });
+  dd.ontoggle=()=>msPlace(dd); paint();
+}
+function bindFields(){
+  renderTypeOptions();
+  $$('[data-k]').forEach(el=>{
+    const k=el.dataset.k, v=getK(k);
+    if(el.type==='checkbox') el.checked=!!v; else el.value=v==null?'':v;
+    validate(el);
+    el.oninput=el.onchange=()=>{setK(k,el.type==='checkbox'?el.checked:el.value);validate(el);refresh();};
+  });
+  [['mode','mode'],['method','end.method'],['rule','end.rule'],['ptype','penalty.type'],['dayCount','end.dayCount']].forEach(([name,k])=>{
+    $$('input[name='+name+']').forEach(r=>{r.checked=getK(k)===r.value;r.onchange=()=>{setK(k,r.value);refresh();};});
+  });
+}
+function validate(el){
+  const t=el.dataset.t; if(!t) return; const v=el.value.trim(); let ok=true;
+  if(v!==''){ if(t==='date') ok=pd(v)!=null; else if(t==='num') ok=pn(v)!=null; else if(t==='int') ok=/^-?\d+$/.test(v); }
+  el.classList.toggle('bad',!ok);
+}
+// ---------- ცხრილის რედაქტორი ----------
+function cellInput(c,i){
+  if(c.t==='date') return '<input type="text" class="d" data-i="'+i+'" data-c="'+c.k+'" data-t="date" placeholder="დდ.თთ.წწწწ">';
+  if(c.t==='num') return '<input type="text" class="n" data-i="'+i+'" data-c="'+c.k+'" data-t="num">';
+  if(c.t==='multi') return '<details class="ms" data-i="'+i+'" data-c="'+c.k+'"><summary></summary><div class="msbox"></div></details>';
+  if(c.t==='sel') return '<select data-i="'+i+'" data-c="'+c.k+'">'+c.o.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select>';
+  return '<input type="text" style="width:100%;min-width:'+(c.w||140)+'px" data-i="'+i+'" data-c="'+c.k+'">';
+}
+function editor(id,arr,cols,opts){
+  opts=opts||{}; const box=$('#'+id); const changed=opts.onChange||refresh;
+  const rowsHtml=()=>arr.map((r,i)=>'<tr>'+cols.map(c=>'<td>'+cellInput(c,i)+'</td>').join('')+
+    '<td style="width:30px"><button class="btn x" data-del="'+i+'" title="წაშლა">×</button></td></tr>').join('');
+  box.innerHTML='<div class="edwrap"><table class="ed"><thead><tr>'+cols.map(c=>'<th>'+c.l+'</th>').join('')+'<th></th></tr></thead><tbody>'+rowsHtml()+'</tbody></table></div>'+
+   '<div class="edbar"><button class="btn sm" data-add>+ სტრიქონი</button><button class="btn sm" data-paste>ექსელიდან ჩასმა</button>'+(opts.extraBtn||'')+'<span class="muted" style="font-size:12.5px">'+(opts.hint||'')+'</span></div>'+
+   '<div class="pastebox hide" style="margin-top:8px"><div class="muted" style="font-size:12.5px;margin-bottom:4px">ექსელში მონიშნე სვეტები ('+cols.map(c=>c.l).join(', ')+') → Ctrl+C → აქ Ctrl+V → „დამატება“.</div><textarea></textarea><div class="edbar"><button class="btn sm pri" data-pok>დამატება</button><button class="btn sm" data-preplace>ჩანაცვლება</button><button class="btn sm" data-pcancel>გაუქმება</button></div></div>';
+  box.querySelectorAll('[data-i]').forEach(el=>{
+    const r=arr[+el.dataset.i], c=cols.find(x=>x.k===el.dataset.c);
+    if(c.t==='multi'){ msBind(el,r,c,changed); return; }
+    el.value=r[el.dataset.c]==null||r[el.dataset.c]===''?(c.t==='sel'?c.o[0][0]:''):r[el.dataset.c]; if(c.t==='sel') r[c.k]=el.value; validate(el);
+    el.oninput=el.onchange=()=>{r[el.dataset.c]=el.value;validate(el);changed();};
+  });
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.del,1);if(!arr.length)arr.push(emptyRow(cols));editor(id,arr,cols,opts);changed();});
+  box.querySelector('[data-add]').onclick=()=>{arr.push(emptyRow(cols));editor(id,arr,cols,opts);changed();const ins=box.querySelectorAll('tbody tr:last-child input');if(ins[0])ins[0].focus();};
+  const pb=box.querySelector('.pastebox');
+  box.querySelector('[data-paste]').onclick=()=>{pb.classList.remove('hide');pb.querySelector('textarea').focus();};
+  box.querySelector('[data-pcancel]').onclick=()=>pb.classList.add('hide');
+  const doPaste=replace=>{
+    const txt=pb.querySelector('textarea').value; const add=[];
+    txt.split(/\r?\n/).forEach(line=>{ if(!line.trim())return; const parts=line.split(/\t|;/); const o=emptyRow(cols);
+      cols.forEach((c,j)=>{const v=(parts[j]||'').trim(); if(c.t==='sel'){const m=c.o.find(([vv,l])=>vv===v||l===v); o[c.k]=m?m[0]:c.o[0][0];} else o[c.k]=v;}); if(cols.some(c=>c.t&&c.t!=='sel'&&o[c.k]!=='')||cols.some(c=>!c.t&&o[c.k]!=='')) add.push(o); });
+    const clean=arr.filter(r=>cols.some(c=>c.t!=='sel'&&String(r[c.k]||'').trim()!==''));
+    arr.length=0; (replace?add:clean.concat(add)).forEach(x=>arr.push(x)); if(!arr.length)arr.push(emptyRow(cols));
+    editor(id,arr,cols,opts); changed();
+  };
+  box.querySelector('[data-pok]').onclick=()=>doPaste(false);
+  box.querySelector('[data-preplace]').onclick=()=>doPaste(true);
+  if(opts.after) opts.after(box);
+}
+// მრავალჯერადი არჩევა: ტიპები + თეგები, ინახება მძიმით გამოყოფილ ტექსტად
+function msGroups(){ const nm=a=>a.map(t=>String(t.name||'').trim()).filter(Boolean); return [['ტიპი',nm(LIB.types)],['თეგი',nm(LIB.tags)]]; }
+function msBind(el,r,c,changed){
+  const sum=el.querySelector('summary'), bx=el.querySelector('.msbox');
+  const gs=msGroups(), known=gs.flatMap(g=>g[1]), extra=listOf(r[c.k]).filter(x=>!known.includes(x));
+  if(extra.length) gs.push(['სიაში აღარ არის',extra]);
+  const all=gs.flatMap(g=>g[1]);
+  const paint=()=>{ const v=listOf(r[c.k]); sum.title=v.join(', ');
+    sum.innerHTML=!v.length?'<span class="muted">'+(c.ph||'—')+'</span>':esc(v.slice(0,2).join(', '))+(v.length>2?' <span class="muted">+'+(v.length-2)+'</span>':''); };
+  el.ontoggle=()=>msPlace(el);
+  bx.innerHTML=gs.map(([h,a])=>'<div class="msh">'+h+'</div>'+a.map(x=>'<label><input type="checkbox" value="'+esc(x)+'"'+(listOf(r[c.k]).includes(x)?' checked':'')+'>'+esc(x)+'</label>').join('')).join('')||'<span class="muted">სიები ცარიელია</span>';
+  bx.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{ const on=[...bx.querySelectorAll('input:checked')].map(x=>x.value); r[c.k]=all.filter(x=>on.includes(x)).join(', '); paint(); changed(); });
+  paint();
+}
+// ჩამოსაშლელი სიის ადგილი ეკრანზე (fixed, რომ ცხრილის სქროლმა არ მოჭრას)
+function msPlace(el){ if(!el.open) return; const sum=el.querySelector('summary'), bx=el.querySelector('.msbox'); const q=sum.getBoundingClientRect();
+  bx.style.minWidth=Math.max(220,q.width)+'px'; bx.style.left=Math.max(8,Math.min(q.left,innerWidth-Math.max(240,q.width)-8))+'px';
+  const below=innerHeight-q.bottom-8; if(below>=200||below>=q.top){ bx.style.top=(q.bottom+4)+'px'; bx.style.bottom=''; bx.style.maxHeight=Math.max(120,Math.min(340,below))+'px'; }
+  else { bx.style.top=''; bx.style.bottom=(innerHeight-q.top+4)+'px'; bx.style.maxHeight=Math.min(340,q.top-8)+'px'; } }
+const msClose=e=>{ document.querySelectorAll('details.ms[open]').forEach(d=>{ if(!e||!d.contains(e.target)) d.open=false; }); };
+document.addEventListener('click',msClose);
+document.addEventListener('scroll',e=>{ if(!(e.target.closest&&e.target.closest('.msbox'))) msClose(); },true);
+addEventListener('resize',()=>msClose());
+function emptyRow(cols){const o={};cols.forEach(c=>o[c.k]=c.t==='sel'?c.o[0][0]:'');return o;}
+function roTable(arr,cols){
+  const val=(c,r)=>{const v=r[c.k]; if(c.t==='sel'){const m=c.o.find(x=>x[0]===v);return m?m[1]:esc(v);} if(c.t==='multi'){ const l=listOf(v); return l.length?'<span title="'+esc(l.join(', '))+'" style="white-space:nowrap">'+esc(l.slice(0,2).join(', '))+(l.length>2?' <span class="muted">+'+(l.length-2)+'</span>':'')+'</span>':'<span class="muted">'+(c.ph||'—')+'</span>'; } return esc(v);};
+  return '<div class="edwrap"><table class="ed"><thead><tr>'+cols.map(c=>'<th>'+c.l+'</th>').join('')+'</tr></thead><tbody>'+
+    arr.map(r=>'<tr>'+cols.map(c=>'<td>'+val(c,r)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const RENT_OPTS=[['none','არ ეხება'],['exempt','თავისუფლდება'],['deferred','გადავადდება']];
+const PEN_OPTS=[['exempt','თავისუფლდება'],['none','არ თავისუფლდება']];
+const RELCOLS=[{k:'name',l:'დასახელება',w:150},{k:'from',l:'საიდან',t:'date'},{k:'to',l:'სადამდე (ჩათვლით)',t:'date'},{k:'rent',l:'ქირა',t:'sel',o:RENT_OPTS},{k:'deferTo',l:'გადავადება სადამდე',t:'date'},{k:'pen',l:'პირგასამტეხლო',t:'sel',o:PEN_OPTS}];
+const LIBCOLS=RELCOLS.concat([{k:'incl',l:'ვრცელდება მხოლოდ',t:'multi',ph:'ყველაზე'},{k:'excl',l:'არ ვრცელდება',t:'multi',ph:'—'},{k:'signedFrom',l:'გაფორმებული ...-დან',t:'date'},{k:'signedBefore',l:'გაფორმებული ...-მდე',t:'date'},{k:'note',l:'შენიშვნა / საფუძველი',w:110}]);
+const PENCH_OPTS=[['pct','% დღეში'],['fixed','ფიქს. თანხა']];
+function renderEditors(){
+  editor('tRents',S.gen.rents,[{k:'from',l:'საიდან',t:'date'},{k:'annual',l:'წლიური ქირა, ლარი',t:'num'}],{hint:'პირველ სტრიქონში საწყისი ქირა (თარიღი შეიძლება ცარიელი დარჩეს).'});
+  editor('tCharges',S.charges,[{k:'due',l:'გადახდის ვადა',t:'date'},{k:'amount',l:'თანხა',t:'num'},{k:'note',l:'შენიშვნა / პერიოდი'}],{hint:'ბოლო არასრულ პერიოდს აქ ნუ ჩაწერ. მას მე-3 ნაწილი დაითვლის.'});
+  editor('tExtra',S.extra,[{k:'date',l:'დარიცხვის თარიღი',t:'date'},{k:'due',l:'გადახდის ვადა',t:'date'},{k:'amount',l:'თანხა',t:'num'},{k:'note',l:'რისი თანხაა'}],{hint:'გადახდის ვადა თუ ცარიელია, დარიცხვის თარიღი ჩაითვლება.'});
+  editor('tPays',S.payments,[{k:'date',l:'თარიღი',t:'date'},{k:'amount',l:'თანხა',t:'num'},{k:'note',l:'შენიშვნა'}]);
+  editor('tPen',S.penPayments,[{k:'date',l:'თარიღი',t:'date'},{k:'amount',l:'თანხა',t:'num'},{k:'note',l:'შენიშვნა'}]);
+  editor('tPenCh',S.penChanges,[{k:'from',l:'საიდან (ჩათვლით)',t:'date'},{k:'type',l:'სახე',t:'sel',o:PENCH_OPTS},{k:'rate',l:'X, %',t:'num'},{k:'minDaily',l:'მინიმუმი',t:'num'},{k:'fixed',l:'ფიქს. თანხა',t:'num'}]);
+  editor('tRelCase',S.reliefsCase,RELCOLS,{hint:'თარიღები ორივე ჩათვლით.'});
+  if(S.penChanges.some(r=>r.from)) $('#penChBox').open=true;
+  if(S.reliefsCase.some(r=>r.from||r.to)) $('#relCaseBox').open=true;
+}
+
+// ---------- შეღავათების არჩევა ----------
+const listOf=s=>String(s||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+function groups(){ const m=new Map(); LIB.reliefs.forEach(r=>{const n=(r.name||'').trim()||'უსახელო'; if(!m.has(n)) m.set(n,[]); m.get(n).push(r);}); return [...m.entries()].map(([name,rows])=>({name,rows})); }
+// ვრცელდება თუ არა შეღავათი ამ საქმეზე (ტიპი, თეგები, გაფორმების თარიღი)
+// „არ ვრცელდება“ უპირატესია; „ვრცელდება მხოლოდ“ თუ შევსებულია, საჭიროა ერთი დამთხვევა მაინც
+function reliefApplies(r){
+  const ct=(S.case.ctype||'').trim(), tags=S.case.tags||[], sg=pd(S.case.signed); const why=[]; let unknown=false;
+  const has=new Set([ct,...tags].filter(Boolean)), isType=x=>LIB.types.some(t=>String(t.name||'').trim()===x);
+  const inc=listOf(r.incl), exc=listOf(r.excl);
+  const sb=pd(r.signedBefore), sf=pd(r.signedFrom);
+  const signOk=(sb==null&&sf==null)?true:sg==null?null:!((sb!=null&&sg>=sb)||(sf!=null&&sg<sf));
+  const hit=exc.filter(x=>has.has(x)); if(hit.length) return {ok:false,signOk,why:'არ ვრცელდება: '+hit.join(', ')};
+  if(inc.length&&!inc.some(x=>has.has(x))){
+    if(!ct&&inc.some(isType)){unknown=true; why.push('მიუთითე ხელშეკრულების ტიპი');}
+    else return {ok:false,signOk,why:'ვრცელდება მხოლოდ: '+inc.join(', ')};
+  }
+  if(!unknown&&!ct&&exc.some(isType)){unknown=true; why.push('მიუთითე ხელშეკრულების ტიპი');}
+  if(sb!=null||sf!=null){
+    if(sg==null){unknown=true; why.push('მიუთითე გაფორმების თარიღი');}
+    else { if(sb!=null&&sg>=sb) return {ok:false,signOk,sign:true,why:D(sb)+'-დან გაფორმებულზე არ ვრცელდება'};
+           if(sf!=null&&sg<sf) return {ok:false,signOk,sign:true,why:D(sf)+'-მდე გაფორმებულზე არ ვრცელდება'}; }
+  }
+  if(unknown) return {ok:null,signOk,why:why.join(', ')};
+  const who=[...has].join(', ')+(sg!=null?(has.size?'; ':'')+'გაფორმდა '+D(sg):'');
+  return {ok:true,signOk,why:'ვრცელდება'+(who?' ('+who+')':'')};
+}
+// პირობები თითო სტრიქონზე მოწმდება. ხელით ჩართვა ტიპს/თეგებს უგულებელყოფს, გაფორმების თარიღს კი არა
+function groupRows(g){ const p=S.reliefPick[g.name];
+  return g.rows.map(r=>{ const a=reliefApplies(r); return {r,a,on:p===false?false:p===true?a.signOk!==false:a.ok===true}; }); }
+function groupOn(g){ return groupRows(g).some(x=>x.on); }
+function activeReliefs(){
+  const out=[];
+  groups().forEach(g=>groupRows(g).forEach(x=>{ if(x.on) out.push({...x.r,name:g.name,src:'lib'}); }));
+  S.reliefsCase.forEach(r=>{ if(r.from||r.to) out.push({...r,name:r.name||'შეღავათი',src:'case'}); });
+  return out.map(r=>({name:r.name,from:pd(r.from),to:pd(r.to),rent:r.rent||'none',deferTo:pd(r.deferTo),pen:r.pen||'exempt',note:r.note||'',src:r.src})).filter(r=>r.from!=null&&r.to!=null&&r.to>=r.from);
+}
+const rentLbl=r=>r.rent==='exempt'?'ქირა თავისუფლდება':r.rent==='deferred'?'ქირა გადავადდება '+(r.deferTo!=null?D(r.deferTo)+'-მდე':'(თარიღი?)'):'ქირას არ ეხება';
+const penLbl=r=>r.pen==='exempt'?'პირგასამტეხლო თავისუფლდება':'პირგასამტეხლო ირიცხება';
+function renderReliefPick(){
+  const gs=groups(); const box=$('#relPick');
+  if(!gs.length){ box.innerHTML='<div class="muted">ბიბლიოთეკა ცარიელია.</div>'; return; }
+  box.innerHTML=gs.map((g,i)=>{ const rs=groupRows(g), n=rs.filter(x=>x.on).length, on=n>0; const manual=S.reliefPick[g.name]===true||S.reliefPick[g.name]===false;
+    const oks=rs.filter(x=>x.a.ok===true), qs=rs.filter(x=>x.a.ok===null);
+    const pill=oks.length===rs.length?'<span class="pill ok">'+esc(oks[0].a.why)+'</span>':oks.length?'<span class="pill ok">ვრცელდება '+oks.length+' სტრიქონი '+rs.length+'-დან</span>':
+      qs.length?'<span class="pill q">'+esc(qs[0].a.why)+'</span>':rs.every(x=>x.a.sign)?'<span class="pill no">გაფორმების თარიღით არ ვრცელდება (გაფორმდა '+esc(S.case.signed)+')</span>':'<span class="pill no">'+esc([...new Set(rs.filter(x=>!x.a.sign).map(x=>x.a.why))].join('; '))+'</span>';
+    return '<label class="relgrp'+(on?' on':'')+'"><input type="checkbox" data-g="'+i+'"'+(on?' checked':'')+'><span class="relbody"><span class="relhead"><b>'+esc(g.name)+'</b> '+pill+(manual?' <span class="pill">ხელით არჩეული</span>':'')+(on?'':'<span class="cnt">· '+rs.length+' სტრიქონი</span>')+'</span>'+
+      (on?'<ul>'+rs.map(x=>{const r=x.r, y={rent:r.rent,deferTo:pd(r.deferTo),pen:r.pen}; return '<li class="'+(x.on?'on':'off')+'"><span class="mk">'+(x.on?'✓':'–')+'</span>'+esc(r.from)+' – '+esc(r.to)+': '+rentLbl(y)+'; '+penLbl(y)+(!x.on&&x.a.ok!==true?' <span class="why">('+esc(x.a.why)+')</span>':'')+(r.note?'<div class="small muted" style="margin:0">'+esc(r.note)+'</div>':'')+'</li>';}).join('')+'</ul>':'')+'</span></label>';
+  }).join('')+(Object.keys(S.reliefPick).length?'<button class="btn sm" id="bRelAuto">ავტომატური არჩევის დაბრუნება</button>':'');
+  box.querySelectorAll('[data-g]').forEach(cb=>cb.onchange=()=>{ S.reliefPick[gs[+cb.dataset.g].name]=cb.checked; refresh(); });
+  const b=$('#bRelAuto'); if(b) b.onclick=()=>{S.reliefPick={};refresh();};
+}
+
+// ---------- მონაცემების აწყობა ძრავისთვის ----------
+function compile(){
+  const W=[], W3=[], WR=[], out={W,W3,WR};
+  const R=pd(S.case.reportDate); out.R=R;
+  if(R==null) W.push(['err','მიუთითე საანგარიშო თარიღი.']);
+  const endOn=S.end.type!=='none'; const T=endOn?pd(S.end.date):null; out.T=T; out.endOn=endOn;
+  if(endOn&&T==null) W3.push(['err','მიუთითე შეწყვეტის თარიღი.']);
+  if(endOn&&T!=null&&R!=null&&T>R) W3.push(['warn','შეწყვეტის თარიღი საანგარიშო თარიღის შემდეგაა.']);
+  const shift=S.end.dayCount==='both'?1:0; out.shift=shift;
+  // შეღავათები
+  const rel=activeReliefs(); out.rel=rel;
+  const rentRel=[]; rel.forEach(r=>{ if(r.rent==='exempt') rentRel.push({from:r.from,to:r.to,effect:'exempt',name:r.name});
+    else if(r.rent==='deferred'){ if(r.deferTo==null) WR.push(['err','„'+esc(r.name)+'“: გადავადების თარიღი არ არის მითითებული.']); else rentRel.push({from:r.from,to:r.to,effect:'deferred',deferTo:r.deferTo,name:r.name}); } });
+  const penRel=rel.filter(r=>r.pen==='exempt').map(r=>({from:r.from,to:r.to,name:r.name}));
+  out.rentRel=rentRel; out.penRel=penRel;
+  if(S.mode==='manual'&&rentRel.length) WR.push(['info','გრაფიკი ხელით შეგყავს, ამიტომ ქირის შეღავათს (თავისუფლება / გადავადება) პროგრამა თანხებზე არ ასახავს. თანხები ისე ჩაწერე, როგორც უკვე შეღავათის გათვალისწინებით. პირგასამტეხლოს შეღავათი ავტომატურად მოქმედებს.']);
+  let charges=[], stub=null;
+  if(S.mode==='auto'){
+    const g={start:pd(S.gen.start),anchor:pd(S.gen.anchor),periodMonths:+S.gen.periodMonths,timing:S.gen.timing,dueMode:S.gen.dueMode,dueOffset:parseInt(S.gen.dueOffset||'0',10)||0,dueDay:parseInt(S.gen.dueDay||'0',10)||null,
+      rents:S.gen.rents.map((r,i)=>({from:pd(r.from)!=null?pd(r.from):(i===0?pd(S.gen.start):null),annual:pn(r.annual)})),
+      accrualEnd:endOn?T:null,dayCount:S.end.dayCount,until:R,rentReliefs:S.mode==='auto'?rentRel:[]};
+    out.g=g;
+    if(g.dueMode==='dom'&&!(g.dueDay>=1&&g.dueDay<=31)) W.push(['err','მიუთითე თვის რიცხვი (1–31).']);
+    if(g.start!=null||S.gen.rents.some(r=>r.annual)){
+      const res=E.genSchedule(g,S.end.method); res.errors.forEach(e=>W.push(['err',e]));
+      stub=res.stub; charges=res.charges.slice();
+    }
+  } else {
+    S.charges.forEach(c=>{const d=pd(c.due),a=pn(c.amount); if(d!=null&&a) charges.push({date:d,due:d,amount:a,kind:'rent',note:c.note});});
+    if(endOn&&T!=null){
+      const s=pd(S.end.mStart), nat=pd(S.end.mNatural), full=pn(S.end.mFullRent), ann=pn(S.end.mAnnual), e=T+shift;
+      if(s!=null&&nat!=null&&e>s){
+        const used=e-s, fullDays=nat-s; let amount=null, formula='';
+        if(S.end.method==='annual365'){ if(ann){amount=E.r2(ann/365*used);formula=N(ann)+' / 365 × '+used+' = '+N(amount);} else W3.push(['err','„წლიური ქირა ÷ 365“ მეთოდისთვის მიუთითე წლიური ქირა.']); }
+        else { if(full){amount=E.r2(full/fullDays*used);formula=N(full)+' / '+fullDays+' × '+used+' = '+N(amount);} else W3.push(['err','მიუთითე სრული პერიოდის ქირა.']); }
+        if(amount!=null) stub={s,e,usedDays:used,payDays:used,fullStart:s,fullEnd:nat,fullDays,fullRent:full,annual:ann,amount,formula,method:S.end.method,naturalDue:nat,periodEnd:nat,timing:'arrears',manual:true};
+      } else if(s==null||nat==null) W3.push(['warn','ბოლო არასრული პერიოდის დასათვლელად მიუთითე ბოლო და მომდევნო გადახდის ვადები.']);
+    }
+  }
+  S.extra.forEach(c=>{const d=pd(c.date),du=pd(c.due),a=pn(c.amount); const dd=d!=null?d:du; if(dd!=null&&a) charges.push({date:dd,due:du!=null?du:dd,amount:a,kind:'extra',note:c.note});});
+  // ბოლო პერიოდი
+  let sd=null; const marks=[];
+  if(endOn&&T!=null){
+    if(stub&&stub.timing==='advance'){
+      const credit=E.r2(stub.fullRent-stub.amount);
+      if(credit>0.004) charges.push({date:T,due:T,amount:-credit,kind:'credit',stub}); else marks.push({date:T,t:'end'});
+    } else if(stub&&stub.amount>0.004){
+      sd=E.stubDue(stub,{rule:S.end.rule,noticeDate:pd(S.end.noticeDate),noticeN:S.end.noticeN===''?null:parseInt(S.end.noticeN,10),noticeUnit:S.end.noticeUnit,manualDue:pd(S.end.manualDue)},T);
+      if(S.end.rule==='manual'&&pd(S.end.manualDue)==null) W3.push(['warn','მიუთითე გადახდის ვადა.']);
+      if((S.end.rule==='written'||S.end.rule==='earlier')&&sd.written==null) W3.push([S.end.rule==='written'?'warn':'info','წერილის ჩაბარების თარიღი ჯერ არ არის მითითებული'+(S.end.rule==='written'?', ამიტომ დროებით ხელშეკრულებით მომდევნო ვადა გამოიყენება.':'. ამ ეტაპზე ხელშეკრულებით მომდევნო ვადა მოქმედებს.')]);
+      if(sd.due==null) sd.due=T;
+      if(sd.due<T){ W3.push(['warn','გადახდის ვადა შეწყვეტის თარიღზე ადრეა, ამიტომ შეწყვეტის თარიღი გამოიყენება.']); sd.due=T; }
+      charges.push({date:T,due:sd.due,amount:stub.amount,kind:'stub',stub});
+    } else marks.push({date:T,t:'end'});
+  }
+  out.charges=charges; out.stub=stub; out.sd=sd; out.marks=marks;
+  out.payments=S.payments.map(p=>({date:pd(p.date),amount:pn(p.amount),note:p.note})).filter(p=>p.date!=null&&p.amount);
+  out.penPayments=S.penPayments.map(p=>({date:pd(p.date),amount:pn(p.amount),note:p.note})).filter(p=>p.date!=null&&p.amount);
+  // პირგასამტეხლოს პირობები: საწყისი + ცვლილებები თარიღით
+  const t0={from:null,type:S.penalty.type,rate:pn(S.penalty.rate)||0,minDaily:pn(S.penalty.minDaily)||0,fixed:pn(S.penalty.fixed)||0};
+  const tch=S.penChanges.map(r=>({from:pd(r.from),type:r.type==='fixed'?'fixed':'pct',rate:pn(r.rate)||0,minDaily:pn(r.minDaily)||0,fixed:pn(r.fixed)||0})).filter(t=>t.from!=null).sort((a,b)=>a.from-b.from);
+  out.terms=[t0,...tch]; out.penalty=t0;
+  if(R!=null&&charges.length){
+    out.res=E.calculate({reportDate:R,terms:out.terms,charges,payments:out.payments,penPayments:out.penPayments,penReliefs:penRel,marks:marks.map(m=>({date:m.date,t:m.t}))});
+  }
+  return out;
+}
+
+// ---------- ტექსტები ----------
+const pct=x=>String(x).replace('.',',')+'%';
+function termText(t){ if(t.type==='fixed') return N(t.fixed)+' ლარი დღეში'; return pct(t.rate)+' დღეში'+(t.minDaily?', არანაკლებ '+N(t.minDaily)+' ლარისა':''); }
+function penaltyRuleText(C){
+  const t0=C.terms[0];
+  let s=t0.type==='fixed'?'პირგასამტეხლო ირიცხება '+N(t0.fixed)+' ლარის ოდენობით ყოველ დღეზე, როცა ვადამოსული ქირა გადაუხდელია':'პირგასამტეხლო ირიცხება ვადამოსული და გადაუხდელი ქირის '+pct(t0.rate)+'-ის ოდენობით ყოველ ვადაგადაცილებულ დღეზე'+(t0.minDaily?', მაგრამ არანაკლებ '+N(t0.minDaily)+' ლარისა დღეში':'');
+  C.terms.slice(1).forEach(t=>{s+='; '+D(t.from)+'-დან: '+termText(t);});
+  return s+'. დღეები ითვლება გადახდის ვადის მომდევნო დღიდან გადახდის დღის ჩათვლით.';
+}
+const noticeLbl=()=>S.end.noticeN+(S.end.noticeUnit==='months'?' თვე':' დღე');
+const lastUseDay=C=>C.stub?C.stub.e-C.shift:null;
+function stubTexts(C){
+  const st=C.stub, sd=C.sd, T=C.T, L=[]; if(!st) return L;
+  const endWord=S.end.type==='expiry'?'ხელშეკრულების ვადა ამოიწურა':'ხელშეკრულება ვადამდე შეწყდა';
+  const lastDay=lastUseDay(C);
+  if(st.timing==='advance'){
+    const credit=E.r2(st.fullRent-st.amount);
+    L.push(endWord+' '+D(T)+'-ს. ქირა წინასწარ იხდებოდა, ამიტომ ბოლო პერიოდის ('+D(st.s)+' – '+D(st.periodEnd)+') სრული ქირა ('+N(st.fullRent)+' ლარი) გადასახდელი იყო '+D(st.advanceDue)+'-ს. მოიჯარე ქონებით სარგებლობდა '+st.usedDays+' დღე ('+D(st.s)+' – '+D(lastDay)+'). ამ დღეების ქირაა '+N(st.amount)+' ლარი ('+st.formula+'). დარჩენილი '+N(credit)+' ლარი შეწყვეტის დღეს ჩამოეჭრა დავალიანებას.');
+    return L;
+  }
+  L.push(endWord+' '+D(T)+'-ს. იმავე დღეს შეწყდა ქირის დარიცხვაც. მომდევნო პერიოდებზე ქირა აღარ დარიცხულა.');
+  L.push('ბოლო ქირა გადასახდელი იყო '+D(st.s)+'-ს. ამის შემდეგ, '+D(st.s)+'-დან '+D(lastDay)+'-მდე ('+st.usedDays+' დღე), მოიჯარე ქონებით სარგებლობდა, მაგრამ ამ დღეების ქირის გადახდის ვადა ჯერ არ იყო დამდგარი. ამ დღეების ქირაა <b>'+N(st.amount)+' ლარი</b> ('+st.formula+').');
+  let why='';
+  if(sd){
+    const nat=sd.natural, wr=sd.written, nd=pd(S.end.noticeDate);
+    if(sd.why==='natural'||sd.why==='natural-nowritten'||sd.why==='natural-fallback') why='ამ თანხის გადახდის ვადად მიჩნეულია <b>'+D(sd.due)+'</b>: ეს ის თარიღია, როცა ხელშეკრულების მიხედვით ამ პერიოდის ქირა ჩვეულებრივ უნდა გადახდილიყო.';
+    else if(sd.why==='natural-earlier') why='მოიჯარეს წერილობით განესაზღვრა '+noticeLbl()+' ამ თანხის გადასახდელად (წერილი ჩაბარდა '+D(nd)+'-ს, ვადა იწურება '+D(wr)+'-ს). მანამდე დგება ხელშეკრულებით ჩვეულებრივი ვადა, <b>'+D(nat)+'</b>, ამიტომ გადახდის ვადად ეს თარიღია მიჩნეული.';
+    else if(sd.why==='written'||sd.why==='written-earlier') why='ამ თანხის გადასახდელად მოიჯარეს წერილობით განესაზღვრა '+noticeLbl()+': წერილი ჩაბარდა '+D(nd)+'-ს, ვადა ამოიწურა <b>'+D(wr)+'</b>-ს.'+(sd.why==='written-earlier'&&nat!=null?' (ხელშეკრულებით ჩვეულებრივი ვადა უფრო გვიან, '+D(nat)+'-ს დადგებოდა.)':'');
+    else if(sd.why==='manual') why='ამ თანხის გადახდის ვადად მიჩნეულია <b>'+D(sd.due)+'</b>.';
+    else if(sd.why==='immediate') why='ეს თანხა გადასახდელად ჩაითვალა შეწყვეტის დღესვე.';
+  }
+  L.push('ეს თანხა ქირის დავალიანებას დაემატა შეწყვეტის დღეს, მაგრამ ვადაგადაცილებულად მაშინვე არ ჩათვლილა. '+why);
+  if(sd&&sd.due>T){
+    const R=C.R; const base0=C.res?(C.res.rows.find(r=>r.date===T)||{}).base:null;
+    L.push('ამიტომ '+D(T)+'-დან '+D(sd.due)+'-მდე პირგასამტეხლო ირიცხება მხოლოდ მანამდე ვადამოსულ დავალიანებაზე'+(base0!=null?' (<span class="hl-due">'+N(base0)+' ლარი</span>)':'')+'. '+D(sd.due)+'-ის შემდეგ ირიცხება ბოლო პერიოდის ქირაზეც (<span class="hl-nd">'+N(st.amount)+' ლარი</span>)'+(sd.due>R?'. ეს ვადა საანგარიშო თარიღისთვის ('+D(R)+') ჯერ არ დამდგარა.':'.'));
+  }
+  return L;
+}
+function calcNote(k){
+  const parts=[]; if(k.partial) parts.push('არასრული პერიოდი, '+k.days+' დღე '+k.fullDays+'-დან');
+  if(k.exemptDays) parts.push(k.exemptDays+' დღე შეღავათით თავისუფლდება');
+  if(k.deferredDays) parts.push(k.deferredDays+' დღის ქირა გადავადდა');
+  if(k.changed) parts.push('ქირა შეიცვალა პერიოდში');
+  return parts.length?' ('+parts.join(', ')+')':'';
+}
+function evText(ev){
+  const c=ev.c;
+  switch(ev.t){
+    case 'charge':{ if(c.kind==='extra') return '<span class="tag t1">დარიცხვა</span>'+esc(c.note||'დამატებითი დარიცხვა');
+      const k=c.calc; return '<span class="tag t1">ქირა</span>'+(k?'ქირის გადახდის ვადა, პერიოდი: '+D(k.s)+' – '+D(k.e)+calcNote(k):'ქირის გადახდის ვადა'+(c.note?' ('+esc(c.note)+')':'')); }
+    case 'deferred':{ const k=c.calc; return '<span class="tag t6">გადავადება</span>ქირა, პერიოდი: '+D(k.s)+' – '+D(k.e)+' ('+k.days+' დღე). გადავადდა '+D(c.due)+'-მდე'+(k.name?' ('+esc(k.name)+')':'')+'.'; }
+    case 'stub':{ const st=c.stub; return '<span class="tag t3">შეწყვეტა</span><b>'+(S.end.type==='expiry'?'ხელშეკრულების ვადის ამოწურვა':'ხელშეკრულების შეწყვეტა')+'.</b> ქირის დარიცხვა წყდება. დაირიცხა ბოლო არასრული პერიოდის ქირა ('+D(st.s)+' – '+D(st.e-(S.end.dayCount==='both'?1:0))+', '+st.usedDays+' დღე). მისი გადახდის ვადაა '+D(c.due)+(c.due>c.date?', ამიტომ მასზე პირგასამტეხლო ჯერ არ ირიცხება':'')+'.'; }
+    case 'credit': return '<span class="tag t3">შეწყვეტა</span><b>'+(S.end.type==='expiry'?'ვადის ამოწურვა':'ხელშეკრულების შეწყვეტა')+'.</b> წინასწარ დარიცხული ქირიდან ჩამოეჭრა გამოუყენებელი დღეების ქირა.';
+    case 'due':{ if(c.kind==='stub') return '<span class="tag t4">ვადა</span><b>ბოლო პერიოდის ქირის ('+N(c.amount)+' ლარი) გადახდის ვადა.</b> ამ დღის შემდეგ პირგასამტეხლო ამ თანხაზეც ირიცხება.';
+      if(c.kind==='deferred') return '<span class="tag t4">ვადა</span><b>გადავადებული ქირის ('+N(c.amount)+' ლარი) გადახდის ვადა</b>'+(c.calc&&c.calc.name?' ('+esc(c.calc.name)+')':'')+'. ამ დღის შემდეგ პირგასამტეხლო ამ თანხაზეც ირიცხება.';
+      return '<span class="tag t4">ვადა</span>'+(c.note?esc(c.note)+': ':'')+'გადახდის ვადა ('+N(c.amount)+' ლარი).'; }
+    case 'due-deferred':{ const sum=E.r2(ev.list.reduce((a,c)=>a+c.amount,0)); const nm=[...new Set(ev.list.map(c=>c.calc&&c.calc.name).filter(Boolean))];
+      return '<span class="tag t4">ვადა</span><b>გადავადებული ქირის გადახდის ვადა: '+ev.list.length+' თანხა, სულ '+N(sum)+' ლარი</b>'+(nm.length?' ('+esc(nm.join(', '))+')':'')+'. ამ დღის შემდეგ პირგასამტეხლო ამ თანხებზეც ირიცხება.'; }
+    case 'pay': return '<span class="tag t2">გადახდა</span>ქირის გადახდა'+(ev.p.note?' ('+esc(ev.p.note)+')':'');
+    case 'penpay': return '<span class="tag t2">გადახდა</span>პირგასამტეხლოს გადახდა'+(ev.p.note?' ('+esc(ev.p.note)+')':'');
+    case 'relief-start': return '<span class="tag t5">შეღავათი</span>იწყება პერიოდი, როცა პირგასამტეხლო არ ირიცხება'+(ev.r.name?' ('+esc(ev.r.name)+')':'')+': '+D(ev.r.from)+' – '+D(ev.r.to)+' ჩათვლით.';
+    case 'relief-end': return '<span class="tag t5">შეღავათი</span>შეღავათის პერიოდი დასრულდა'+(ev.r.name?' ('+esc(ev.r.name)+')':'')+'.';
+    case 'term': return '<span class="tag t5">პირობა</span>'+D(ev.term.from)+'-დან პირგასამტეხლო: '+termText(ev.term)+'.';
+    case 'mark': return '<span class="tag t3">შეწყვეტა</span><b>'+(S.end.type==='expiry'?'ხელშეკრულების ვადის ამოწურვა':'ხელშეკრულების შეწყვეტა')+'.</b> ქირის დარიცხვა წყდება.';
+    case 'report': return '<b>საანგარიშო თარიღი</b>';
+  }
+  return '';
+}
+// ერთი სტრიქონის მოვლენები ეკრანისთვის: მიმდევრობითი შეღავათების საზღვარი ერთ ტექსტად,
+// ერთ დღეს მოსული რამდენიმე გადავადებული თანხის ვადა ერთ სტრიქონად
+function rowEvents(r){
+  const ev=r.events, hasStart=ev.some(e=>e.t==='relief-start');
+  const out=ev.filter(e=>!(e.t==='relief-end'&&hasStart));
+  const dd=out.filter(e=>e.t==='due'&&e.c.kind==='deferred');
+  if(dd.length<2) return out;
+  const i=out.indexOf(dd[0]);
+  const rest=out.filter(e=>!dd.includes(e));
+  rest.splice(i,0,{t:'due-deferred',list:dd.map(e=>e.c)});
+  return rest;
+}
+function rowClass(r){
+  if(r.events.some(e=>e.t==='report')) return 'rep';
+  if(r.events.some(e=>e.t==='stub'||e.t==='credit'||e.t==='mark')) return 'stub';
+  if(r.events.some(e=>e.t==='due')) return 'due';
+  return '';
+}
+// უჯრის მინიშნება: როგორ დაითვალა პირგასამტეხლო
+// დღიური პირგასამტეხლოს ახსნა: ვადამოსული × %, მინიმუმის ან ფიქსირებული თანხის მითითებით
+function dailyExplain(base,t){
+  if(!t) return '';
+  if(t.type==='fixed') return 'ფიქსირებული თანხა: '+N(t.fixed)+' ₾ დღეში';
+  const raw=E.r2(base*t.rate/100);
+  if(t.minDaily&&base*t.rate/100<t.minDaily) return N(base)+' × '+pct(t.rate)+' = '+N(raw)+'. ეს ნაკლებია მინიმუმზე, ამიტომ დღიური = '+N(t.minDaily)+' (მინიმუმი)';
+  return N(base)+' × '+pct(t.rate)+' = '+N(raw);
+}
+function segTip(sg){
+  if(!sg||!sg.days) return '';
+  if(sg.relief) return 'შეღავათი: '+(sg.relief.name||'')+' — პირგასამტეხლო არ ირიცხება';
+  if(!sg.base) return 'ვადამოსული დავალიანება არ არის';
+  return dailyExplain(sg.base,sg.term)+'; × '+sg.days+' დღე = '+N(sg.acc);
+}
+
+// ---------- ძირითადი თანხები ----------
+function summaryItems(C){
+  const s=C.res.summary, R=C.R, out=[];
+  out.push(['ვადამოსული ქირის დავალიანება',s.base,'']);
+  if(s.notDue>0.004) out.push(['ვადამოუსვლელი ქირა',s.notDue,'გადახდის ვადა: '+s.upcoming.map(u=>D(u.date)+(s.upcoming.length>1?' ('+N(u.amount)+')':'')).join(', ')]);
+  out.push(['პირგასამტეხლოს დავალიანება',s.penDebt,s.penPaid?'დარიცხული '+N(s.penAccrued)+', გადახდილი '+N(s.penPaid):'']);
+  const t=E.termAt(C.terms,R+1);
+  out.push(['დღიური პირგასამტეხლო '+D(R+1)+'-დან',s.dailyNow,s.dailyNow?dailyExplain(s.base,t):'']);
+  s.upcoming.forEach(u=>{ const tu=E.termAt(C.terms,u.date+1); out.push(['დღიური პირგასამტეხლო '+D(u.date+1)+'-დან',u.daily,'ვადამოუსვლელი '+N(u.amount)+' ₾-ის ვადის ('+D(u.date)+') შემდეგ'+(u.daily?': '+dailyExplain(u.base,tu):'')]); });
+  return out;
+}
+
+// ---------- დიაგრამა ----------
+function chartSvg(C){
+  const rows=C.res.rows; if(rows.length<2) return '';
+  const fut=C.res.summary.upcoming; const R=C.R;
+  const fi=rows.findIndex(r=>r.debt>0.004||r.base>0.004); const x0=rows[Math.max(0,fi-1)].date;
+  const x1=Math.max(R,...fut.map(f=>f.date))+Math.max(15,Math.round((R-x0)*0.04));
+  const ymax=Math.max(1,...rows.map(r=>r.debt),...fut.map(f=>f.base||0))*1.1;
+  const Wd=1000,H=320,ml=70,mr=20,mt=58,mb=34;
+  const X=d=>ml+(d-x0)/(x1-x0||1)*(Wd-ml-mr), Y=v=>mt+(1-Math.max(0,v)/ymax)*(H-mt-mb);
+  const pts=[]; rows.forEach(r=>{if(r.date>=x0)pts.push([r.date,Math.max(0,r.debt),r.base]);});
+  const last=pts[pts.length-1]; fut.forEach(f=>pts.push([f.date,last[1],f.base])); pts.push([x1,last[1],(fut.length?fut[fut.length-1].base:last[2])]);
+  const step=i=>{let d='';pts.forEach((p,k)=>{const v=p[i];if(k===0)d+='M'+X(p[0])+','+Y(v);else d+='H'+X(p[0])+'V'+Y(v);});return d;};
+  const area=i=>step(i)+'V'+Y(0)+'H'+X(pts[0][0])+'Z';
+  let g='';
+  const ticks=5; for(let k=0;k<=ticks;k++){const v=ymax/ticks*k; g+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3e7ee"/><text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#666">'+E.fmtN(v,0)+'</text>';}
+  const [ya]=E.ymd(x0),[yb]=E.ymd(x1); for(let y=ya;y<=yb+1;y++){const d=E.dn(y,1,1); if(d<x0||d>x1) continue; g+='<line x1="'+X(d)+'" x2="'+X(d)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="#eef0f4"/><text x="'+X(d)+'" y="'+(H-mb+14)+'" font-size="11" text-anchor="middle" fill="#666">'+y+'</text>';}
+  if(R<x1) g+='<rect x="'+X(R)+'" y="'+mt+'" width="'+(X(x1)-X(R))+'" height="'+(H-mt-mb)+'" fill="#f4f5f7"/>';
+  // 1) სრული დავალიანება — ყვითელი ფართობი (ვადამოუსვლელი ნაწილი ჩანს წითლის ზემოთ)
+  g+='<path d="'+area(1)+'" fill="#f7d774" fill-opacity=".75" stroke="#b7791f" stroke-width="1.2"/>';
+  // 2) ვადამოსული — წითელი ფართობი
+  g+='<path d="'+area(2)+'" fill="#e8806f" fill-opacity=".85" stroke="#c0392b" stroke-width="1.4"/>';
+  // 3) სრული დავალიანების ხაზი ბოლოს, რომ არაფერმა დაფაროს
+  g+='<path d="'+step(1)+'" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-dasharray="7 4"/>';
+  const vline=(d,label,col,dy)=>{ if(d==null||d<x0||d>x1) return; const right=X(d)>Wd*0.6; g+='<line x1="'+X(d)+'" x2="'+X(d)+'" y1="'+(17+dy)+'" y2="'+(H-mb)+'" stroke="'+col+'" stroke-dasharray="4 3" stroke-width="1.3"/><text x="'+(X(d)+(right?-5:5))+'" y="'+(13+dy)+'" font-size="11" fill="'+col+'" text-anchor="'+(right?'end':'start')+'" paint-order="stroke" stroke="#fff" stroke-width="3">'+label+'</text>';};
+  if(C.T!=null) vline(C.T,'შეწყვეტა '+D(C.T),'#8a5a00',0);
+  if(C.sd&&C.sd.due!=null&&C.sd.due!==C.T) vline(C.sd.due,'ბოლო ქირის ვადა '+D(C.sd.due),'#c0392b',16);
+  vline(R,'საანგარიშო '+D(R),'#18794a',32);
+  return '<div class="chart"><svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="ქირის დავალიანების დინამიკა">'+g+'</svg></div>'+
+   '<div class="legend"><span><i style="background:#e8806f;border:1px solid #c0392b"></i>ვადამოსული დავალიანება (მასზე ირიცხება პირგასამტეხლო)</span><span><i style="background:#f7d774;border:1px solid #b7791f"></i>დარიცხული, მაგრამ ჯერ ვადამოუსვლელი ქირა</span><span><i style="background:none;border-top:3px dashed #1f5fbf;height:0;width:22px"></i>ქირის დავალიანება სულ</span><span><i style="background:#f4f5f7;border:1px solid #ccc"></i>საანგარიშო თარიღის შემდეგ</span></div>';
+}
+
+// ---------- შეწყვეტის სქემა ----------
+function termTimeline(C){
+  const st=C.stub, sd=C.sd; if(!st||!sd||st.timing==='advance'||sd.due==null||!C.res) return '';
+  const T=C.T, R=C.R, due=sd.due, rows=C.res.rows;
+  const baseAt=d=>{let b=0;rows.forEach(r=>{if(r.date<=d)b=r.base;});return b;};
+  const oldBase=baseAt(T);
+  const end=Math.max(due,R)+Math.max(25,Math.round((Math.max(due,R)-st.s)*0.35));
+  const Wd=1000,H=252,ml=20,mr=20;
+  const keys=[...new Set([st.s,T,due,R].filter(d=>d!=null))].sort((a,b)=>a-b); keys.push(end);
+  const stp=(Wd-ml-mr)/(keys.length-1);
+  const X=d=>{ if(d<=keys[0]) return ml; for(let i=0;i<keys.length-1;i++){ if(d<=keys[i+1]) return ml+stp*(i+(d-keys[i])/((keys[i+1]-keys[i])||1)); } return Wd-mr; };
+  let g='', cid=0;
+  const seg=(a,b,y,hh,fill,stroke,lines)=>{ const x=X(a),w=Math.max(2,X(b)-X(a)); cid++; g+='<clipPath id="tlc'+cid+'"><rect x="'+x+'" y="'+y+'" width="'+Math.max(1,w-4)+'" height="'+hh+'"/></clipPath><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6" fill="'+fill+'" stroke="'+stroke+'"/>';
+    g+='<g clip-path="url(#tlc'+cid+')">'; lines.forEach((t,i)=>g+='<text x="'+(x+8)+'" y="'+(y+18+i*16)+'" font-size="12" fill="#1a1f2b"'+(i===0?' font-weight="700"':'')+'>'+t+'</text>'); g+='</g>'; };
+  seg(st.s,T,20,56,'#dbe7fb','#1f5fbf',['ქირა ირიცხება',st.usedDays+' დღე = '+N(st.amount)+' ₾']);
+  seg(T,end,20,56,'#f1f2f4','#b9c0cc',['ქირა აღარ ირიცხება','სარგებლობის უფლება შეწყდა']);
+  seg(st.s,due,96,56,'#f6c9c2','#c0392b',['პირგასამტეხლო მხოლოდ ძველ ვალზე',N(oldBase)+' ₾ (ბოლო ქირის ვადა ჯერ არ დამდგარა)']);
+  seg(due,end,96,56,'#ec9f94','#c0392b',['პირგასამტეხლო მთელ ვალზე',N(E.r2(oldBase+st.amount))+' ₾ (სრულ გადახდამდე)']);
+  const mk=(d,label,col,row)=>{ const x=X(d); const right=x>Wd*0.8; g+='<line x1="'+x+'" x2="'+x+'" y1="12" y2="'+(160+row*16)+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="'+(row?'4 3':'')+'"/><text x="'+(x+(right?-4:4))+'" y="'+(172+row*16)+'" font-size="12" fill="'+col+'" text-anchor="'+(right?'end':'start')+'" font-weight="600">'+label+'</text>'; };
+  mk(st.s,D(st.s)+' — ბოლო გადახდის ვადა','#1f5fbf',0);
+  mk(T,D(T)+' — შეწყვეტა','#8a5a00',1);
+  mk(due,D(due)+' — ბოლო ქირის გადახდის ვადა','#c0392b',2);
+  if(R!==T&&R!==due) mk(R,D(R)+' — საანგარიშო თარიღი','#18794a',3);
+  return '<div class="tl"><svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="შეწყვეტის სქემა">'+g+'</svg></div><div class="legend">სქემა მასშტაბის გარეშეა: ზოლების სიგრძე დღეების რაოდენობას არ ასახავს.</div>';
+}
+
+// ---------- რეპორტი ----------
+function explainList(C){
+  const s=C.res.summary, R=C.R, L=[];
+  if(S.mode==='auto'){
+    const pm={1:'ყოველთვიურად',2:'ორ თვეში ერთხელ',3:'კვარტალურად',6:'ექვს თვეში ერთხელ',12:'წელიწადში ერთხელ'}[S.gen.periodMonths]||(S.gen.periodMonths+' თვეში ერთხელ');
+    const rents=S.gen.rents.filter(r=>pn(r.annual)); const off=parseInt(S.gen.dueOffset||'0',10)||0;
+    const dueTxt=S.gen.dueMode==='dom'?', ყოველი თვის '+S.gen.dueDay+' რიცხვში':(off?', '+off+' დღის ვადით':'');
+    L.push('ქირა ირიცხება '+D(pd(S.gen.start))+'-დან. იხდება '+pm+', '+(S.gen.timing==='advance'?'პერიოდის დასაწყისში':'პერიოდის ბოლოს')+dueTxt+'. წლიური ქირა: '+rents.map((r,i)=>N(pn(r.annual))+' ლარი'+(i>0||pd(r.from)?' ('+D(pd(r.from)||pd(S.gen.start))+'-დან)':'')).join('; ')+'.');
+  }
+  L.push(penaltyRuleText(C));
+  L.push('გადახდილი თანხა ჯერ ყველაზე ძველ ვადამოსულ ქირას ფარავს. პირგასამტეხლო ცალკე აღირიცხება.');
+  stubTexts(C).forEach(t=>L.push(t));
+  const rr=C.rel.filter(r=>r.rent!=='none'&&S.mode==='auto');
+  if(rr.length) L.push('ქირის შეღავათი: '+rr.map(r=>D(r.from)+' – '+D(r.to)+' '+rentLbl(r).replace('ქირა ','')+' ('+esc(r.name)+')').join('; ')+'.');
+  if(C.penRel.length) L.push('პირგასამტეხლო არ დარიცხულა შემდეგ პერიოდებში: '+C.penRel.map(r=>D(r.from)+' – '+D(r.to)+(r.name?' ('+esc(r.name)+')':'')).join('; ')+'.');
+  if(s.base>0||s.upcoming.length){
+    let t='საანგარიშო თარიღის შემდეგ, დავალიანების სრულ დაფარვამდე, პირგასამტეხლო ირიცხება ყოველდღიურად: <b>'+N(s.dailyNow)+' ლარი დღეში</b>';
+    s.upcoming.forEach(f=>{t+=', ხოლო '+D(f.date)+'-ის შემდეგ <b>'+N(f.daily)+' ლარი დღეში</b>';});
+    L.push(t+'. ყოველი გადახდისას ეს თანხა შესაბამისად მცირდება.');
+  }
+  L.push('ცხრილის წაკითხვა: ყოველი სტრიქონი ერთი მოვლენაა. სვეტი „ვადამოსული“ აჩვენებს თანხას, რომელზეც პირგასამტეხლო ირიცხება. „ვადამოუსვლელი“ არის დარიცხული ქირა, რომლის გადახდის ვადაც ჯერ არ დამდგარა. პირგასამტეხლოს სვეტები აჩვენებს წინა თარიღიდან ამ თარიღამდე დარიცხულ თანხას.');
+  return L;
+}
+function reportHtml(C){
+  if(!C.res) return '<p class="muted">რეპორტისთვის საჭიროა საანგარიშო თარიღი და ერთი დარიცხვა მაინც.</p>';
+  const s=C.res.summary, R=C.R;
+  let h='<h1>ქირისა და პირგასამტეხლოს დავალიანების გაანგარიშება</h1><div class="meta">';
+  const m=[]; if(S.case.lessee) m.push('მოიჯარე: <b>'+esc(S.case.lessee)+'</b>'); if(S.case.contract) m.push('ხელშეკრულება: '+esc(S.case.contract)); if(S.case.object) m.push('ქონება: '+esc(S.case.object));
+  h+=m.join(' · ')+(m.length?'<br>':'')+'მდგომარეობა '+E.fmtLong(R)+'ს ჩათვლით</div>';
+  h+='<table class="keyt"><tbody>'+summaryItems(C).map(([l,v,n])=>'<tr><td class="l">'+l+'</td><td class="v">'+N(v)+' ₾</td><td class="s">'+n+'</td></tr>').join('')+'</tbody></table>';
+  if(S.report.explain) h+='<h3>განმარტება</h3><ol class="expl">'+explainList(C).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+  if(S.report.schema){ const tl=termTimeline(C); if(tl) h+='<h3>რა ხდება შეწყვეტის შემდეგ — სქემა</h3>'+tl; }
+  if(S.report.chart) h+='<h3>დავალიანების დინამიკა</h3>'+chartSvg(C);
+  h+='<h3>გაანგარიშება</h3><div class="tw"><table class="rt"><thead><tr><th rowspan="2">№</th><th rowspan="2">თარიღი</th><th rowspan="2">მოვლენა</th><th rowspan="2">დარიცხული ქირა</th><th rowspan="2">გადახდილი ქირა</th><th colspan="3" class="grp">ქირის დავალიანება</th><th colspan="5" class="grp">პირგასამტეხლო წინა თარიღიდან ამ თარიღამდე</th><th rowspan="2">გადახდილი პირგასამტ.</th><th rowspan="2">პირგასამტ. დავალიანება</th></tr>'+
+     '<tr><th>სულ</th><th>მ.შ. ვადამოსული</th><th>მ.შ. ვადამოუსვლელი</th><th>პერიოდი</th><th>დღე</th><th>ვადამოსული თანხა</th><th>დღიური</th><th>დარიცხული</th></tr></thead><tbody>';
+  let yr=null, k=0;
+  C.res.rows.forEach(r=>{
+    const y=E.ymd(r.date)[0]; if(y!==yr){yr=y;h+='<tr class="yr"><td colspan="15">'+y+'</td></tr>';}
+    k++; const sg=r.seg, tip=esc(segTip(sg));
+    h+='<tr class="'+rowClass(r)+'"><td class="c">'+k+'</td><td class="c">'+D(r.date)+'</td><td class="ev">'+rowEvents(r).map(evText).filter(Boolean).join('<br>')+'</td>'+
+      '<td class="n">'+(r.charged?N(r.charged):'')+'</td><td class="n">'+(r.paid?N(r.paid):'')+'</td>'+
+      '<td class="n">'+N(r.debt)+'</td><td class="n base">'+N(r.base)+'</td><td class="n">'+(r.notDue>0?N(r.notDue):'')+'</td>'+
+      (sg&&sg.days?'<td class="c per"><span class="nw">'+D(sg.from)+' –</span> <span class="nw">'+D(sg.to)+'</span></td><td class="n">'+sg.days+'</td><td class="n">'+(sg.base?N(sg.base):'')+'</td><td class="n" title="'+tip+'">'+(sg.relief?'შეღავათი':(sg.daily?N(sg.daily):''))+'</td><td class="n" title="'+tip+'">'+(sg.acc?N(sg.acc):'')+'</td>':'<td></td><td></td><td></td><td></td><td></td>')+
+      '<td class="n">'+(r.penPaid?N(r.penPaid):'')+'</td><td class="n">'+N(r.penDebt)+'</td></tr>';
+  });
+  s.upcoming.forEach(f=>{ h+='<tr class="fut"><td></td><td class="c">'+D(f.date)+'</td><td class="ev"><span class="tag t4">მომავალში</span>ვადამოუსვლელი ქირის ('+N(f.amount)+' ლარი) გადახდის ვადა დადგება. ამის შემდეგ დღიური პირგასამტეხლო იქნება '+N(f.daily)+' ლარი.</td><td colspan="12"></td></tr>';});
+  h+='<tr class="rep"><td colspan="3" style="text-align:right">სულ</td><td class="n">'+N(s.charged)+'</td><td class="n">'+N(s.paid)+'</td><td class="n">'+N(s.debt)+'</td><td class="n">'+N(s.base)+'</td><td class="n">'+(s.notDue>0?N(s.notDue):'')+'</td><td colspan="4"></td><td class="n">'+N(s.penAccrued)+'</td><td class="n">'+N(s.penPaid)+'</td><td class="n">'+N(s.penDebt)+'</td></tr>';
+  h+='</tbody></table></div>'+(S.report.footnote?'<div class="small">პერიოდის პირველი დღე არ ითვლება, ბოლო დღე ითვლება (სსკ 122–123). პირგასამტეხლო თითოეულ მონაკვეთზე დამრგვალებულია თეთრამდე.</div>':'');
+  if(S.report.schedule){
+    const sched=scheduleRows(C);
+    if(sched.length) h+='<h3>დანართი: ქირის გრაფიკი</h3><table class="rt" style="max-width:1000px"><thead><tr><th>№</th><th>პერიოდი</th><th>დღე</th><th>გადახდის ვადა</th><th>თანხა</th><th>გაანგარიშება</th></tr></thead><tbody>'+
+      sched.map((x,i)=>'<tr class="'+(x.cls||'')+'"><td class="c">'+(i+1)+'</td><td class="c">'+x.period+'</td><td class="n">'+(x.days===''?'':x.days)+'</td><td class="c">'+x.due+'</td><td class="n">'+N(x.amount)+'</td><td>'+x.calc+'</td></tr>').join('')+
+      '<tr class="rep"><td colspan="4" style="text-align:right">სულ</td><td class="n">'+N(E.r2(sched.reduce((a,x)=>a+x.amount,0)))+'</td><td></td></tr></tbody></table>';
+  }
+  if(S.report.sign) h+='<div class="sign">მოამზადა: ______________________ &nbsp;&nbsp;&nbsp; თარიღი: '+D(todayN())+'</div>';
+  return h;
+}
+function sortedCharges(C){ return C.charges.slice().sort((a,b)=>a.date-b.date||a.due-b.due||(a.kind==='deferred')-(b.kind==='deferred')); }
+function scheduleRows(C){
+  const out=[];
+  sortedCharges(C).forEach(c=>{
+    const k=c.calc;
+    if(c.kind==='rent'&&k){ const full=k.payDays===k.fullDays&&!k.partial; out.push({period:D(k.s)+' – '+D(k.e),days:k.days,due:D(c.due),amount:c.amount,calc:full?'სრული პერიოდი'+(k.changed?' (ქირა შეიცვალა პერიოდში)':''):N(k.full)+' / '+k.fullDays+' × '+k.payDays+' = '+N(c.amount)+calcNote(k),raw:c}); }
+    else if(c.kind==='rent') out.push({period:c.note?esc(c.note):'',days:'',due:D(c.due),amount:c.amount,calc:'',raw:c});
+    else if(c.kind==='deferred') out.push({period:D(k.s)+' – '+D(k.e),days:k.days,due:D(c.due),amount:c.amount,calc:'გადავადებული'+(k.name?' ('+esc(k.name)+')':'')+': '+(k.base==='annual'?N(k.annual)+' / 365':N(k.full)+' / '+k.fullDays)+' × '+k.days+' = '+N(c.amount),cls:'due',raw:c});
+    else if(c.kind==='stub'){ const st=c.stub; out.push({period:D(st.s)+' – '+D(st.e-C.shift),days:st.usedDays,due:D(c.due),amount:c.amount,calc:'ბოლო არასრული პერიოდი: '+st.formula,cls:'stub',raw:c}); }
+    else if(c.kind==='credit'){ const st=c.stub; out.push({period:D(st.e-C.shift)+' – '+D(st.periodEnd),days:st.periodEnd-st.e,due:D(c.due),amount:c.amount,calc:'გამოუყენებელი დღეების ქირის ჩამოჭრა: '+N(st.fullRent)+' − '+N(st.amount),cls:'stub',raw:c}); }
+    else out.push({period:esc(c.note||'დამატებითი'),days:'',due:D(c.due),amount:c.amount,calc:'',raw:c});
+  });
+  return out;
+}
+
+// ---------- მონაცემების გვერდის განახლება ----------
+let C=null, timer=null;
+function refresh(){ clearTimeout(timer); timer=setTimeout(doRefresh,120); }
+function nt(a){ return a.map(([t,m])=>'<div class="note '+(t==='err'?'err':t==='warn'?'warn':'info')+'">'+m+'</div>').join(''); }
+function doRefresh(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  $$('.opt').forEach(o=>{const r=o.querySelector('input[type=radio]');if(r)o.classList.toggle('on',r.checked);});
+  $('#autoBox').classList.toggle('hide',S.mode!=='auto'); $('#manualBox').classList.toggle('hide',S.mode!=='manual');
+  $('#genPreview').classList.toggle('hide',S.mode!=='auto');
+  $$('.dueOff').forEach(e=>e.classList.toggle('hide',S.gen.dueMode==='dom')); $$('.dueDom').forEach(e=>e.classList.toggle('hide',S.gen.dueMode!=='dom'));
+  const endOn=S.end.type!=='none'; $$('.endOn').forEach(e=>e.classList.toggle('hide',!endOn));
+  $('#manualStub').classList.toggle('hide',!endOn||S.mode!=='manual');
+  $('#noticeRow').classList.toggle('hide',!(S.end.rule==='written'||S.end.rule==='earlier'));
+  $('#manualDueRow').classList.toggle('hide',S.end.rule!=='manual');
+  $$('.pPct').forEach(e=>e.classList.toggle('hide',S.penalty.type!=='pct')); $$('.pFix').forEach(e=>e.classList.toggle('hide',S.penalty.type!=='fixed'));
+  renderReliefPick();
+  try{ C=compile(); }catch(err){ C={W:[['err','გამოთვლის შეცდომა: '+esc(err.message)+(engModified()?' (ლოგიკა შეცვლილია — შეამოწმე „ლოგიკა“ ჩანართი)':'')]],W3:[],WR:[]}; }
+  $('#genMsg').innerHTML=nt(C.W); $('#endMsg').innerHTML=nt(C.W3); $('#relMsg').innerHTML=nt(C.WR);
+  if(S.mode==='auto'&&C.charges){ const sr=scheduleRows(C).filter(x=>x.raw.kind!=='extra'); $('#genTable').innerHTML=sr.length?'<div class="edwrap"><table class="ed"><thead><tr><th>№</th><th>პერიოდი</th><th>დღე</th><th>გადახდის ვადა</th><th style="text-align:right">თანხა</th><th>შენიშვნა</th></tr></thead><tbody>'+sr.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.period+'</td><td>'+x.days+'</td><td>'+x.due+'</td><td style="text-align:right">'+N(x.amount)+'</td><td class="muted">'+x.calc+'</td></tr>').join('')+'</tbody></table></div>':'<span class="muted">ჯერ ცარიელია.</span>';
+    $('#genPreview').querySelector('summary').textContent='შედგენილი გრაფიკის ნახვა ('+sr.length+' დარიცხვა)'; }
+  const sb=$('#stubBox'), rr=$('#ruleResult');
+  if(endOn&&C.stub){
+    const st=C.stub;
+    if(st.timing==='advance'){
+      sb.innerHTML='<div class="stubbox"><div>ბოლო პერიოდი: <b>'+D(st.s)+' – '+D(st.periodEnd)+'</b>, გამოყენებულია '+st.usedDays+' დღე '+st.fullDays+'-დან</div><div class="big">გამოყენებული დღეების ქირა: '+N(st.amount)+' ₾</div><div class="muted">'+st.formula+'</div><div style="margin-top:6px">ქირა წინასწარ იხდებოდა, ამიტომ შეწყვეტის დღეს დავალიანებას ჩამოეჭრება <b>'+N(E.r2(st.fullRent-st.amount))+' ₾</b> (გამოუყენებელი დღეები).</div></div>';
+      $('#ruleBox').classList.add('hide');
+    } else {
+      $('#ruleBox').classList.remove('hide');
+      const rl=st.reliefs&&st.reliefs.list&&st.reliefs.list.length?'<div class="muted">შეღავათი: '+st.reliefs.list.map(x=>x.days+' დღე '+(x.effect==='exempt'?'თავისუფლდება':'გადავადდა')).join(', ')+'</div>':'';
+      sb.innerHTML='<div class="stubbox"><div>ბოლო არასრული პერიოდი: <b>'+D(st.s)+' – '+D(st.e-C.shift)+'</b> ('+st.usedDays+' დღე '+st.fullDays+'-დან)</div><div class="big">ქირა: '+N(st.amount)+' ₾</div><div class="muted">'+st.formula+'</div>'+rl+(st.naturalDue!=null?'<div style="margin-top:4px">ხელშეკრულებით ამ ქირის გადახდის ვადა: <b>'+D(st.naturalDue)+'</b> (შეწყვეტიდან '+(st.naturalDue-C.T)+' დღეში)</div>':'')+'</div>';
+      const sd=C.sd; rr.innerHTML=sd&&sd.due!=null?'<div class="note ok">ამ '+N(st.amount)+' ₾-ზე პირგასამტეხლო დაირიცხება <b>'+D(sd.due)+'</b>-ის შემდეგ.'+(sd.written!=null&&S.end.rule==='earlier'?' (ხელშეკრულებით: '+D(sd.natural)+', წერილობით: '+D(sd.written)+'.)':'')+' მანამდე მხოლოდ ძველ, ვადამოსულ დავალიანებაზე.</div>':'';
+    }
+  } else { sb.innerHTML=endOn&&C.T!=null?'<div class="note info">შეწყვეტის თარიღი პერიოდის ბოლოს ემთხვევა, ან გრაფიკი ჯერ არ არის შევსებული. არასრული პერიოდი არ არის.</div>':''; rr.innerHTML=''; $('#ruleBox').classList.toggle('hide',!C.stub); }
+  const s=C.res&&C.res.summary;
+  const flags=(engModified()?'<span class="flag" title="გამოთვლის კოდი ქარხნულს არ ემთხვევა">⚠ ლოგიკა შეცვლილია</span>':'')+(engErr?'<span class="flag">⚠ ფაილში შენახული ლოგიკა ვერ ჩაიტვირთა, გამოიყენება ქარხნული</span>':'')+(libDirty||engDirty?'<span class="flag">ცვლილება ფაილში ჯერ არ შენახულა</span>':'');
+  const K=(c,l,v)=>'<div class="kpi '+c+'"><span>'+l+'</span><b>'+v+'</b></div>';
+  $('#sumbar').innerHTML=(s?K('date','მდგომარეობა',D(C.R))+K('due','ვადამოსული ქირა',N(s.base)+' ₾')+(s.notDue>0.004?K('nd','ვადამოუსვლელი',N(s.notDue)+' ₾'):'')+K('pen','პირგასამტეხლო',N(s.penDebt)+' ₾')+K('','დღიური პირგასამტეხლო',N(s.dailyNow)+' ₾'):'<span class="empty">შეავსე მონაცემები. ციფრები აქ გამოჩნდება.</span>')+flags;
+  secStatus(C);
+  if(!$('#reportView').classList.contains('hide')) $('#doc').innerHTML=reportHtml(C);
+  $('#engState').textContent=engModified()?'შეცვლილი':'ქარხნული'; $('#engState').className='pill '+(engModified()?'q':'ok');
+}
+
+// სექციების სტატუსი სათაურებში: რა არის შესავსები, რა არჩევითი
+function secStatus(C){
+  const set=(id,cls,t)=>{ const e=$('#st-'+id); if(e){ e.className='st '+cls; e.textContent=t; } };
+  const R=pd(S.case.reportDate), n=a=>a.filter(x=>pd(x.date)!=null&&pn(x.amount)).length;
+  set('s1',R!=null?'done':'req',R!=null?'✓ შევსებულია':'შესავსებია');
+  const ch=C&&C.res&&C.res.rows&&C.res.rows.length; set('s2',ch?'done':'req',ch?'✓ შევსებულია':'შესავსებია');
+  set('s3',S.end.type==='none'?'opt':(pd(S.end.date)!=null?'done':'req'),S.end.type==='none'?'თუ შეწყდა':(pd(S.end.date)!=null?'✓ შევსებულია':'მიუთითე თარიღი'));
+  const p4=n(S.payments), p5=n(S.penPayments);
+  set('s4',p4?'done':'opt',p4?'✓ '+p4+' გადახდა':'თუ იყო გადახდა'); set('s5',p5?'done':'opt',p5?'✓ '+p5+' გადახდა':'თუ იყო გადახდა');
+  const pOk=S.penalty.type==='fixed'?pn(S.penalty.fixed)!=null:pn(S.penalty.rate)!=null; set('s6',pOk?'done':'req',pOk?'✓ შევსებულია':'შესავსებია');
+  const k=C&&C.rel?new Set(C.rel.map(r=>r.name)).size:0; set('s7','auto',k?'ავტომატური · '+k+' ჩართული':'ავტომატური');
+}
+// ---------- ტაბები ----------
+function showTab(t){ $('main').classList.toggle('wide',t!=='data'); $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); ['data','report','lib','logic'].forEach(v=>$('#'+v+'View').classList.toggle('hide',v!==t)); if(t==='lib') renderLib(); if(t==='logic') renderLogic(); doRefresh(); window.scrollTo(0,0); }
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('#bToReport').onclick=()=>showTab('report');
+$('#bToday').onclick=()=>{S.case.reportDate=D(todayN());bindFields();refresh();};
+$('#bNew').onclick=()=>{ if(!confirmInline('bNew')) return; S=blank(); renderEditors(); bindFields(); refresh(); };
+function confirmInline(id){ const b=$('#'+id); if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.orig;return true;} b.dataset.orig=b.textContent; b.dataset.armed=1; b.textContent='დარწმუნებული ხარ? კიდევ დააჭირე'; setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.dataset.orig;}},3500); return false; }
+function fname(ext,suffix){ const base=(S.case.lessee||'საქმე').replace(/[\\/:*?"<>|„“]/g,'').trim().slice(0,60)||'საქმე'; return base+' - '+(suffix||'ქირა და პირგასამტეხლო')+' '+(S.case.reportDate||'')+'.'+ext; }
+function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+$('#bSave').onclick=()=>download(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),fname('json'));
+$('#bOpen').onclick=()=>$('#fOpen').click();
+$('#fOpen').onchange=e=>{const f=e.target.files[0]; if(!f) return; f.text().then(t=>{try{S=migrate(JSON.parse(t));renderEditors();bindFields();refresh();}catch(err){alertNote('ფაილი ვერ გაიხსნა: '+err.message);}}); e.target.value='';};
+function alertNote(m){ showTab('data'); $('#genMsg').insertAdjacentHTML('afterbegin','<div class="note err">'+esc(m)+'</div>'); }
+$('#bPrint').onclick=()=>{ showTab('report'); setTimeout(()=>window.print(),150); };
+
+// ---------- ძველი xlsb-დან იმპორტი ----------
+$('#bImport').onclick=()=>$('#fImport').click();
+$('#fImport').onchange=e=>{const f=e.target.files[0]; if(!f) return; f.arrayBuffer().then(buf=>{
+  try{
+    const wb=XLSX.read(buf,{type:'array',cellDates:false}); const ws=wb.Sheets['Input&Report']; if(!ws) throw new Error('ფურცელი „Input&Report“ ვერ მოიძებნა.');
+    const cell=a=>{const c=ws[a];return c?c.v:null;};
+    const take=(c1,c2)=>{const out=[];for(let r=9;r<=258;r++){const d=cell(c1+r),a=cell(c2+r);if(d==null&&a==null)continue;const dd=pd(d);if(dd==null||a==null||a==='')continue;out.push({d:D(dd),a:String(a)});}return out;};
+    const ch=take('B','C'), py=take('E','F'), pp=take('H','I');
+    S=blank(); S.mode='manual';
+    S.charges=ch.map(x=>({due:x.d,amount:x.a,note:''})); if(!S.charges.length)S.charges=[{due:'',amount:'',note:''}];
+    S.payments=py.map(x=>({date:x.d,amount:x.a,note:''})); if(!S.payments.length)S.payments=[{date:'',amount:'',note:''}];
+    S.penPayments=pp.map(x=>({date:x.d,amount:x.a,note:''})); if(!S.penPayments.length)S.penPayments=[{date:'',amount:'',note:''}];
+    const t=cell('E4'); S.penalty.type=(t&&/თანხა/.test(t))?'fixed':'pct';
+    const g4=cell('G4'); if(g4!=null){ if(S.penalty.type==='fixed') S.penalty.fixed=String(g4); else S.penalty.rate=String(g4); }
+    const h4=cell('H4'); if(h4) S.penalty.minDaily=String(h4);
+    const rd=pd(cell('D3')); if(rd!=null) S.case.reportDate=D(rd);
+    const cov=cell('A3'), cd=pd(cell('B3'));
+    if(cd!=null) S.case.signed=D(cd);
+    const g=groups().find(x=>/გარდა/.test(x.name));
+    if(g&&cov!=='კი') S.reliefPick[g.name]=false;
+    S.case.lessee=f.name.replace(/\.(xlsb|xlsx|xlsm|xls)$/i,'');
+    renderEditors(); bindFields(); refresh();
+    $('#genMsg').insertAdjacentHTML('afterbegin','<div class="note ok">ძველი ფაილიდან გადმოვიდა: '+ch.length+' დარიცხვა, '+py.length+' გადახდა, '+pp.length+' პირგასამტეხლოს გადახდა. შეწყვეტის შემთხვევაში ბოლო არასრული პერიოდის ხელით ჩაწერილი სტრიქონი წაშალე და მე-3 ნაწილი შეავსე. ხელშეკრულების ტიპი და თეგები მიუთითე პირველ ნაწილში.</div>');
+  }catch(err){ alertNote('ძველი ფაილი ვერ წავიკითხე: '+err.message); }
+}); e.target.value='';};
+
+// ---------- ექსელი: საერთო ----------
+const XF={name:'Sylfaen',sz:10};
+const XB={style:'thin',color:{rgb:'B9C3D3'}}, XBORDER={top:XB,bottom:XB,left:XB,right:XB};
+const XS={
+  title:{font:{...XF,sz:14,bold:true},alignment:{horizontal:'center'}},
+  meta:{font:{...XF,color:{rgb:'555555'}},alignment:{horizontal:'center',wrapText:true}},
+  h:{font:{...XF,bold:true},fill:{fgColor:{rgb:'E9EEF6'}},border:XBORDER,alignment:{horizontal:'center',vertical:'center',wrapText:true}},
+  sec:{font:{...XF,sz:12,bold:true,color:{rgb:'1F3D73'}}},
+  p:{font:XF,alignment:{wrapText:true,vertical:'top'}},
+  pm:{font:{...XF,color:{rgb:'555555'}},alignment:{wrapText:true,vertical:'top'}},
+  t:{font:XF,border:XBORDER,alignment:{vertical:'top',wrapText:true}},
+  tc:{font:XF,border:XBORDER,alignment:{horizontal:'center',vertical:'top'}},
+  n:{font:XF,border:XBORDER,numFmt:'#,##0.00',alignment:{vertical:'top'}},
+  n5:{font:XF,border:XBORDER,numFmt:'#,##0.00###',alignment:{vertical:'top'}},
+  i:{font:XF,border:XBORDER,numFmt:'0',alignment:{vertical:'top',horizontal:'right'}},
+  d:{font:XF,border:XBORDER,numFmt:'dd.mm.yyyy',alignment:{horizontal:'center',vertical:'top'}},
+  k:{font:{...XF,bold:true},fill:{fgColor:{rgb:'EEF3FB'}},border:XBORDER,alignment:{vertical:'top',wrapText:true}},
+  kn:{font:{...XF,bold:true,sz:12},fill:{fgColor:{rgb:'EEF3FB'}},border:XBORDER,numFmt:'#,##0.00'},
+  ks:{font:{...XF,color:{rgb:'555555'}},border:XBORDER,alignment:{vertical:'top',wrapText:true}},
+  ok:{font:{...XF,bold:true},border:XBORDER,alignment:{horizontal:'center'}},
+  inp:{font:XF,border:XBORDER,fill:{fgColor:{rgb:'FFF9E0'}},alignment:{vertical:'top'}},
+};
+const FILLS={stub:'FFF4D6',due:'FDE4E0',rep:'E4EFE0',yr:'F1F4F9',fut:'FAFAFA',inp:'FFF9E0',calc:'F3F6FB'};
+const withFill=(o,c)=>c?{...o,fill:{fgColor:{rgb:FILLS[c]}},font:{...o.font,bold:c==='rep'||c==='yr'?true:o.font.bold}}:o;
+const strip=h=>String(h).replace(/<br>/g,'\n').replace(/<span class="tag[^"]*">([^<]*)<\/span>/g,'[$1] ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"');
+const xd=d=>d==null?null:d+25569;
+function Sheet(){
+  const ws={}, merges=[]; let mr=0, mc=0; ws['!rows']=[];
+  return { ws, merges,
+    put(r,c,v,s,type){ const a=XLSX.utils.encode_cell({r,c}); mr=Math.max(mr,r); mc=Math.max(mc,c); ws[a]=(v==null||v==='')?{t:'s',v:'',s}:{t:type||(typeof v==='number'?'n':'s'),v,s}; },
+    f(r,c,formula,s,str){ const a=XLSX.utils.encode_cell({r,c}); mr=Math.max(mr,r); mc=Math.max(mc,c); ws[a]={t:str?'s':'n',f:formula,s}; },
+    merge(r,c1,c2,r2){ merges.push({s:{r,c:c1},e:{r:r2==null?r:r2,c:c2}}); },
+    h(r,pt){ ws['!rows'][r]={hpt:pt}; },
+    done(cols){ ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:mr,c:mc}}); ws['!merges']=merges; if(cols) ws['!cols']=cols.map(w=>({wch:w})); return ws; } };
+}
+// ექსელის ფაილის დამატებითი დამუშავება (SheetJS ამას თვითონ ვერ წერს):
+//  recalc – გახსნისას ყველა ფორმულა თავიდან დაითვალოს
+//  cf     – პირობითი ფორმატირება: {ფურცლის №: [{sqref, rules:[{f: ფორმულა, ok:true|false}]}]}
+//  rich   – ფერადი/მუქი ტექსტი უჯრაში: {ფურცლის №: {A1: [{t, b, c}]}}
+const xmlEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const TAGC={t1:'1F5FBF',t2:'18794A',t3:'B7791F',t4:'C0392B',t5:'666666',t6:'6B4BB8'};
+function htmlRuns(html){
+  const div=document.createElement('div'); div.innerHTML=html; const out=[];
+  const add=(t,b,c)=>{ if(!t) return; const l=out[out.length-1]; if(l&&l.b===b&&l.c===c) l.t+=t; else out.push({t,b,c}); };
+  const walk=(n,b,c)=>{ n.childNodes.forEach(x=>{
+    if(x.nodeType===3) add(x.nodeValue,b,c);
+    else if(x.nodeName==='BR') add('\n',b,c);
+    else if(x.nodeName==='SPAN'&&x.classList.contains('tag')){ const k=[...x.classList].find(z=>TAGC[z]); add('['+x.textContent+'] ',true,TAGC[k]||null); }
+    else walk(x,b||x.nodeName==='B'||x.nodeName==='STRONG',c);
+  }); };
+  walk(div,false,null); return out;
+}
+function writeWb(wb,name,recalc,cf,rich){
+  let out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  if(recalc||cf||rich){
+    try{
+      const z=XLSX.CFB.read(new Uint8Array(out),{type:'array'});
+      const get=p=>{const e=XLSX.CFB.find(z,p); return e?[e,new TextDecoder().decode(e.content)]:[null,null];};
+      const set=(e,x)=>{ e.content=new TextEncoder().encode(x); e.size=e.content.length; };
+      if(recalc){ const [e,x]=get('/xl/workbook.xml'); if(!/<calcPr/.test(x)) set(e,x.replace('</workbook>','<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>')); }
+      if(cf){ // 0 = მწვანე „ემთხვევა“, 1 = წითელი „განსხვავდება“
+        const [se,sx]=get('/xl/styles.xml');
+        const dxf=(fc,bg)=>'<dxf><font><b/><color rgb="FF'+fc+'"/></font><fill><patternFill patternType="solid"><bgColor rgb="FF'+bg+'"/></patternFill></fill></dxf>';
+        set(se,sx.replace(/<dxfs count="0"\/>/,'<dxfs count="2">'+dxf('18794A','E5F4EC')+dxf('B42318','FDECEA')+'</dxfs>'));
+        let pri=1;
+        Object.keys(cf).forEach(i=>{ const [e,x]=get('/xl/worksheets/sheet'+(+i+1)+'.xml');
+          const xml=cf[i].map(b=>'<conditionalFormatting sqref="'+b.sqref+'">'+b.rules.map(r=>'<cfRule type="expression" dxfId="'+(r.ok?0:1)+'" priority="'+(pri++)+'"><formula>'+xmlEsc(r.f)+'</formula></cfRule>').join('')+'</conditionalFormatting>').join('');
+          const at=x.indexOf('</mergeCells>')>=0?x.indexOf('</mergeCells>')+13:x.indexOf('</sheetData>')+12;
+          set(e,x.slice(0,at)+xml+x.slice(at)); });
+      }
+      if(rich){
+        Object.keys(rich).forEach(i=>{ const [e,x0]=get('/xl/worksheets/sheet'+(+i+1)+'.xml'); let x=x0;
+          Object.entries(rich[i]).forEach(([ref,runs])=>{
+            const is='<is>'+runs.map(r=>'<r><rPr><rFont val="'+XF.name+'"/>'+(r.b?'<b/>':'')+(r.c?'<color rgb="FF'+r.c+'"/>':'')+'<sz val="'+XF.sz+'"/></rPr><t xml:space="preserve">'+xmlEsc(r.t)+'</t></r>').join('')+'</is>';
+            x=x.replace(new RegExp('<c r="'+ref+'"( s="\\d+")? t="str"[^>]*><v[^>]*>[\\s\\S]*?</v></c>'),(m,st)=>'<c r="'+ref+'"'+(st||'')+' t="inlineStr">'+is+'</c>');
+          });
+          set(e,x); });
+      }
+      out=XLSX.CFB.write(z,{type:'array',fileType:'zip',compression:true});
+    }catch(err){ console.warn('xlsx post-process',err); }
+  }
+  download(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name);
+  return out;
+}
+
+// ---------- ექსელი: რეპორტი მზა რიცხვებით ----------
+$('#bXlsx').onclick=()=>{ try{ exportXlsx(); }catch(err){ alertNote('ექსელი ვერ შეიქმნა: '+err.message); } };
+function exportXlsx(){
+  C=compile(); if(!C.res){alertNote('ჯერ შეავსე მონაცემები.');return;}
+  const s=C.res.summary, X=Sheet(), NC=15, rich={}; let r=0;
+  X.put(r,0,'ქირისა და პირგასამტეხლოს დავალიანების გაანგარიშება',XS.title); X.merge(r,0,NC-1); r++;
+  const meta=[S.case.lessee&&('მოიჯარე: '+S.case.lessee),S.case.contract&&('ხელშეკრულება: '+S.case.contract),S.case.object&&('ქონება: '+S.case.object)].filter(Boolean).join(' · ');
+  X.put(r,0,(meta?meta+'\n':'')+'მდგომარეობა '+E.fmtLong(C.R)+'ს ჩათვლით',XS.meta); X.merge(r,0,NC-1); X.h(r,30); r+=2;
+  summaryItems(C).forEach(([l,v,n])=>{ X.put(r,0,l,XS.k); X.put(r,1,'',XS.k); X.put(r,2,'',XS.k); X.merge(r,0,2); X.put(r,3,v,XS.kn); X.put(r,4,strip(n),XS.ks); for(let c=5;c<=8;c++) X.put(r,c,'',XS.ks); X.merge(r,4,8); r++; }); r++;
+  if(S.report.explain){ X.put(r,0,'განმარტება',XS.sec); r++;
+    explainList(C).forEach((li,i)=>{ const txt=(i+1)+'. '+strip(li); X.put(r,0,txt,XS.p); X.merge(r,0,NC-1); X.h(r,Math.max(15,Math.ceil(txt.length/190)*14)); r++; }); r++; }
+  X.put(r,0,'გაანგარიშება',XS.sec); r++;
+  const h1=['№','თარიღი','მოვლენა','დარიცხული ქირა','გადახდილი ქირა','ქირის დავალიანება','','','პირგასამტეხლო წინა თარიღიდან ამ თარიღამდე','','','','','გადახდილი პირგასამტ.','პირგასამტ. დავალიანება'];
+  const h2=['','','','','','სულ','მ.შ. ვადამოსული','მ.შ. ვადამოუსვლელი','პერიოდი','დღე','ვადამოსული თანხა','დღიური','დარიცხული','',''];
+  h1.forEach((v,c)=>X.put(r,c,v,XS.h)); [0,1,2,3,4,13,14].forEach(c=>X.merge(r,c,c,r+1)); X.merge(r,5,7); X.merge(r,8,12); X.h(r,28); r++;
+  h2.forEach((v,c)=>X.put(r,c,v,XS.h)); X.h(r,28); r++;
+  let yr=null,k=0;
+  C.res.rows.forEach(row=>{
+    const y=E.ymd(row.date)[0]; if(y!==yr){yr=y; for(let c=0;c<NC;c++) X.put(r,c,c===0?String(y):'',withFill(XS.t,'yr')); X.merge(r,0,NC-1); r++;}
+    k++; const cls=rowClass(row), sg=row.seg;
+    const evh=rowEvents(row).map(evText).filter(Boolean).join('<br>'), ev=strip(evh);
+    rich[XLSX.utils.encode_cell({r,c:2})]=htmlRuns(evh);
+    X.put(r,0,k,withFill(XS.i,cls)); X.put(r,1,xd(row.date),withFill(XS.d,cls),'n'); X.put(r,2,ev,withFill(XS.t,cls));
+    X.put(r,3,row.charged||null,withFill(XS.n,cls)); X.put(r,4,row.paid||null,withFill(XS.n,cls)); X.put(r,5,row.debt,withFill(XS.n,cls)); X.put(r,6,row.base,withFill(XS.n,cls)); X.put(r,7,row.notDue>0?row.notDue:null,withFill(XS.n,cls));
+    if(sg&&sg.days){ X.put(r,8,D(sg.from)+' – '+D(sg.to),withFill(XS.tc,cls)); X.put(r,9,sg.days,withFill(XS.i,cls)); X.put(r,10,sg.base||null,withFill(XS.n,cls)); X.put(r,11,sg.relief?'შეღავათი':(sg.daily||null),withFill(sg.relief?XS.tc:XS.n,cls)); X.put(r,12,sg.acc||null,withFill(XS.n,cls)); }
+    else [8,9,10,11,12].forEach(c=>X.put(r,c,null,withFill(XS.t,cls)));
+    X.put(r,13,row.penPaid||null,withFill(XS.n,cls)); X.put(r,14,row.penDebt,withFill(XS.n,cls));
+    const lines=ev.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/62)),0); X.h(r,Math.max(15,lines*13));
+    r++;
+  });
+  s.upcoming.forEach(f=>{ X.put(r,0,'',withFill(XS.t,'fut')); X.put(r,1,xd(f.date),withFill(XS.d,'fut'),'n'); X.put(r,2,'[მომავალში] ვადამოუსვლელი ქირის ('+N(f.amount)+' ლარი) გადახდის ვადა დადგება. ამის შემდეგ დღიური პირგასამტეხლო იქნება '+N(f.daily)+' ლარი.',withFill(XS.t,'fut')); for(let c=3;c<NC;c++)X.put(r,c,null,withFill(XS.t,'fut')); X.h(r,40); r++; });
+  X.put(r,0,'სულ',withFill(XS.t,'rep')); X.put(r,1,'',withFill(XS.t,'rep')); X.put(r,2,'',withFill(XS.t,'rep')); X.merge(r,0,2);
+  X.put(r,3,s.charged,withFill(XS.n,'rep')); X.put(r,4,s.paid,withFill(XS.n,'rep')); X.put(r,5,s.debt,withFill(XS.n,'rep')); X.put(r,6,s.base,withFill(XS.n,'rep')); X.put(r,7,s.notDue>0?s.notDue:null,withFill(XS.n,'rep'));
+  for(let c=8;c<12;c++) X.put(r,c,null,withFill(XS.t,'rep')); X.put(r,12,s.penAccrued,withFill(XS.n,'rep')); X.put(r,13,s.penPaid||null,withFill(XS.n,'rep')); X.put(r,14,s.penDebt,withFill(XS.n,'rep')); r++;
+  if(S.report.footnote){ r++; X.put(r,0,'პერიოდის პირველი დღე არ ითვლება, ბოლო დღე ითვლება (სსკ 122–123). პირგასამტეხლო თითოეულ მონაკვეთზე დამრგვალებულია თეთრამდე.',XS.pm); X.merge(r,0,NC-1); }
+  if(S.report.sign){ r+=2; X.put(r,0,'მოამზადა: ______________________          თარიღი: '+D(todayN()),XS.p); X.merge(r,0,8); }
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,X.done([5,11,60,13,13,13,13,13,23,6,13,10,14,13,15]),'გაანგარიშება');
+  if(S.report.schedule){
+    const sched=scheduleRows(C), Y=Sheet();
+    ['№','პერიოდი','დღე','გადახდის ვადა','თანხა','გაანგარიშება'].forEach((v,c)=>Y.put(0,c,v,XS.h));
+    sched.forEach((x,i)=>{ const rr=i+1; Y.put(rr,0,i+1,XS.i); Y.put(rr,1,strip(x.period),XS.tc); Y.put(rr,2,x.days===''?null:x.days,XS.i); Y.put(rr,3,xd(pd(x.due)),XS.d,'n'); Y.put(rr,4,x.amount,XS.n); Y.put(rr,5,strip(x.calc),XS.t); });
+    const rr=sched.length+1; Y.put(rr,0,'სულ',withFill(XS.t,'rep')); [1,2,3,5].forEach(c=>Y.put(rr,c,'',withFill(XS.t,'rep'))); Y.put(rr,4,E.r2(sched.reduce((a,x)=>a+x.amount,0)),withFill(XS.n,'rep'));
+    XLSX.utils.book_append_sheet(wb,Y.done([5,26,6,13,13,70]),'ქირის გრაფიკი');
+  }
+  writeWb(wb,fname('xlsx'),false,null,{0:rich});
+}
+
+// ---------- ექსელი ფორმულებით: დამოუკიდებელი შემოწმება ----------
+$('#bCheck').onclick=()=>{ try{ exportCheck(); }catch(err){ console.error(err); alertNote('შესამოწმებელი ექსელი ვერ შეიქმნა: '+err.message); } };
+function exportCheck(){
+  C=compile(); if(!C.res){alertNote('ჯერ შეავსე მონაცემები.');return;}
+  const s=C.res.summary, R=C.R, wb=XLSX.utils.book_new();
+  const q=n=>"'"+n+"'!";
+  const PN='პარამეტრები', LN='შეღავათები', CN='დარიცხვები', YN='გადახდები', KN='გაანგარიშება', MN='შედარება';
+  // --- პარამეტრები ---
+  const P=Sheet(); let r=0;
+  P.put(r,0,'პარამეტრები',XS.sec); r+=2;
+  P.put(r,0,'საანგარიშო თარიღი',XS.k); P.put(r,1,xd(R),{...XS.d,fill:{fgColor:{rgb:FILLS.inp}}},'n'); const repCell=q(PN)+'$B$'+(r+1); r+=2;
+  P.put(r,0,'პირგასამტეხლოს პირობები (მოქმედებს „საიდან“ დღიდან, ჩათვლით)',XS.sec); r++;
+  ['საიდან','სახე','% დღეში','მინიმუმი დღეში','ფიქს. თანხა დღეში'].forEach((v,c)=>P.put(r,c,v,XS.h)); r++;
+  const t1=r+1; C.terms.forEach(t=>{ P.put(r,0,t.from==null?1:xd(t.from),XS.d,'n'); P.put(r,1,t.type==='fixed'?'ფიქს.':'%',XS.tc); P.put(r,2,t.rate,XS.n5); P.put(r,3,t.minDaily,XS.n); P.put(r,4,t.fixed,XS.n); r++; }); const t2=r;
+  const TR=c=>q(PN)+'$'+c+'$'+t1+':$'+c+'$'+t2;
+  r++; P.put(r,0,'პირველ სტრიქონში თარიღი 01.01.1900 ნიშნავს „თავიდანვე“.',XS.pm); P.merge(r,0,6); r+=2;
+  P.put(r,0,'სხვა პარამეტრები (ინფორმაციისთვის)',XS.sec); r++;
+  const info=[['გრაფიკი',S.mode==='auto'?'ავტომატური':'ხელით'],['პერიოდულობა, თვე',S.gen.periodMonths],['გადახდა',S.gen.timing==='advance'?'პერიოდის დასაწყისში':'პერიოდის ბოლოს'],['გადახდის ვადა',S.gen.dueMode==='dom'?'თვის '+S.gen.dueDay+' რიცხვი':'+'+(S.gen.dueOffset||0)+' დღე'],
+    ['შეწყვეტა',S.end.type==='none'?'არა':D(C.T)],['დღეების დათვლა',S.end.dayCount==='both'?'ორივე დღე':'პირველი დღე არ ითვლება'],['არასრული პერიოდის მეთოდი',S.end.method==='annual365'?'წლიური ÷ 365':'სრული პერიოდის ქირა ÷ პერიოდის დღეები'],
+    ['ბოლო ქირის ვადის წესი',{earlier:'რომელიც ადრე დადგება',natural:'ხელშეკრულებით მომდევნო',written:'წერილობითი',manual:'ხელით',immediate:'შეწყვეტის დღეს'}[S.end.rule]],['ლოგიკა',engModified()?'შეცვლილი (სატესტო)':'ქარხნული']];
+  info.forEach(([a,b])=>{ P.put(r,0,a,XS.k); P.put(r,1,b==null?'':String(b),XS.t); r++; });
+  // --- შეღავათები ---
+  const L=Sheet(); ['დასახელება','საიდან','სადამდე (ჩათვლით)','ქირა','გადავადება სადამდე','პირგასამტეხლო თავისუფლდება?'].forEach((v,c)=>L.put(0,c,v,XS.h));
+  const rels=C.rel; rels.forEach((x,i)=>{ const rr=i+1; L.put(rr,0,x.name,XS.t); L.put(rr,1,xd(x.from),XS.d,'n'); L.put(rr,2,xd(x.to),XS.d,'n'); L.put(rr,3,x.rent==='exempt'?'თავისუფლდება':x.rent==='deferred'?'გადავადდება':'არ ეხება',XS.tc); L.put(rr,4,xd(x.deferTo),XS.d,x.deferTo!=null?'n':undefined); L.put(rr,5,x.pen==='exempt'?'კი':'არა',XS.tc); });
+  const lEnd=Math.max(2,rels.length+1);
+  if(!rels.length) L.put(1,0,'(ამ საქმეზე შეღავათი არ ვრცელდება)',XS.pm);
+  const LR=c=>q(LN)+'$'+c+'$2:$'+c+'$'+lEnd;
+  const relRow=x=>rels.indexOf(x)+2;
+  // --- დარიცხვები ---
+  const H=Sheet(); r=0;
+  H.put(r,0,'ქირის დარიცხვები',XS.sec); r++;
+  H.put(r,0,'ყვითელი უჯრები საწყისი მონაცემებია, დანარჩენი ფორმულებით ითვლება. პერიოდი (C, D]: პირველი დღე არ ითვლება, ბოლო ითვლება. შეღავათის დღეები = MAX(0; MIN(D; შეღავათის ბოლო) − MAX(C; შეღავათის დასაწყისი − 1)).',XS.pm); H.merge(r,0,16); H.h(r,30); r+=2;
+  const hd=['№','რა','საიდან (C)','სადამდე (D)','დღე = D − C','წლიური ქირა','თვე პერიოდში','სრული პერიოდის ქირა','სრული პერიოდის დღეები','თავისუფლდება, დღე','გადავადდა, დღე','გადასახდელი დღე','თანხა','დარიცხვის თარიღი','გადახდის ვადა','შენიშვნა'];
+  hd.forEach((v,c)=>H.put(r,c,v,XS.h)); H.h(r,42); r++;
+  const c1=r+1; const exRel=rels.filter(x=>x.rent==='exempt'&&S.mode==='auto'), dfRel=rels.filter(x=>x.rent==='deferred'&&x.deferTo!=null&&S.mode==='auto');
+  const ovl=(x,row)=>'MAX(0,MIN($D'+row+','+q(LN)+'$C$'+relRow(x)+')-MAX($C'+row+','+q(LN)+'$B$'+relRow(x)+'-1))';
+  const months=+S.gen.periodMonths||0;
+  const inpS=withFill(XS.n,'inp'), inpD=withFill(XS.d,'inp'), inpI=withFill(XS.i,'inp');
+  let k=0;
+  sortedCharges(C).forEach(c=>{
+    const x=r+1, kc=c.calc; k++;
+    H.put(r,0,k,XS.i); H.put(r,13,xd(c.date),inpD,'n'); H.put(r,14,xd(c.due),inpD,'n');
+    const periodCols=(sIn,eIn,annual,full,changed,fullDays,fullIsE)=>{
+      H.put(r,2,xd(sIn),inpD,'n'); H.put(r,3,xd(eIn),inpD,'n'); H.f(r,4,'D'+x+'-C'+x,XS.i);
+      H.put(r,5,annual,inpS); H.put(r,6,months,inpI);
+      if(changed) H.put(r,7,full,inpS); else H.f(r,7,'ROUND(F'+x+'*G'+x+'/12,2)',XS.n);
+      if(fullIsE) H.f(r,8,'E'+x,XS.i); else H.put(r,8,fullDays,inpI);
+      H.f(r,9,exRel.length?exRel.map(rl=>ovl(rl,x)).join('+'):'0',XS.i);
+      H.f(r,10,dfRel.length?dfRel.map(rl=>ovl(rl,x)).join('+'):'0',XS.i);
+      H.f(r,11,'E'+x+'-J'+x+'-K'+x,XS.i);
+    };
+    if(c.kind==='rent'&&kc){
+      H.put(r,1,kc.partial?'ქირა (არასრული პერიოდი)':'ქირა',XS.t);
+      periodCols(kc.s,kc.e,kc.annual,kc.full,kc.changed,kc.fullDays,!kc.partial);
+      H.f(r,12,'IF(L'+x+'=I'+x+',H'+x+',ROUND(H'+x+'/I'+x+'*L'+x+',2))',XS.n);
+      H.put(r,15,kc.changed?'ქირა შეიცვალა პერიოდში: H აღებულია პროგრამიდან (დღეების პროპორციით)':'',XS.t);
+    } else if(c.kind==='deferred'&&kc){
+      H.put(r,1,'გადავადებული ქირა',XS.t);
+      const rl=dfRel.find(z=>z.deferTo===c.due&&E.overlapDays(kc.s,kc.e,z.from,z.to)===kc.days)||dfRel.find(z=>z.deferTo===c.due);
+      H.put(r,2,xd(kc.s),inpD,'n'); H.put(r,3,xd(kc.e),inpD,'n');
+      if(rl) H.f(r,4,ovl(rl,x),XS.i); else H.put(r,4,kc.days,inpI);
+      H.put(r,5,kc.annual!=null?kc.annual:null,inpS); H.put(r,6,months,inpI); H.put(r,7,kc.full,inpS); H.put(r,8,kc.fullDays,inpI);
+      H.put(r,9,null,XS.t); H.put(r,10,null,XS.t); H.f(r,11,'E'+x,XS.i);
+      H.f(r,12,kc.base==='annual'?'ROUND(F'+x+'/365*L'+x+',2)':'ROUND(H'+x+'/I'+x+'*L'+x+',2)',XS.n);
+      H.put(r,15,'გადავადების დღეები = პერიოდის დღეები, რომლებიც „'+(kc.name||'')+'“-ს ემთხვევა',XS.t);
+    } else if((c.kind==='stub'||c.kind==='credit')&&c.stub){
+      const st=c.stub;
+      H.put(r,1,c.kind==='stub'?'ბოლო არასრული პერიოდი':'ჩამოჭრა (წინასწარ გადახდილიდან)',XS.t);
+      if(st.manual){ H.put(r,2,xd(st.s),inpD,'n'); H.put(r,3,xd(st.e),inpD,'n'); H.f(r,4,'D'+x+'-C'+x,XS.i); H.put(r,5,st.annual,inpS); H.put(r,6,null,XS.t); H.put(r,7,st.fullRent,inpS); H.put(r,8,st.fullDays,inpI); H.put(r,9,0,XS.i); H.put(r,10,0,XS.i); H.f(r,11,'E'+x+'-J'+x+'-K'+x,XS.i); }
+      else { const fr=E.periodRent(C.g.rents.filter(z=>z.from!=null&&z.annual!=null).sort((a,b)=>a.from-b.from),months,st.fullStart,st.fullEnd); periodCols(st.s,st.e,st.annual,st.fullRent,fr.changed,st.fullDays,false); }
+      const stubF=st.method==='annual365'?'ROUND(F'+x+'/365*L'+x+',2)':'ROUND(H'+x+'/I'+x+'*L'+x+',2)';
+      H.f(r,12,c.kind==='stub'?stubF:'-ROUND(H'+x+'-'+stubF+',2)',XS.n);
+      H.put(r,15,c.kind==='stub'?'შეწყვეტამდე გამოყენებული დღეების ქირა'+(st.method==='annual365'?' (წლიური ÷ 365)':' (სრული ქირა ÷ სრული პერიოდის დღეები)')+(C.shift?'; „სადამდე“ = შეწყვეტა + 1 (ორივე დღე ითვლება)':''):'სრული ქირა − გამოყენებული დღეების ქირა',XS.t);
+    } else {
+      H.put(r,1,c.kind==='extra'?'დამატებითი':'ქირა (ხელით)',XS.t); for(let cc=2;cc<12;cc++) H.put(r,cc,null,XS.t);
+      H.put(r,12,c.amount,inpS); H.put(r,15,c.note||'',XS.t);
+    }
+    r++;
+  });
+  const c2=r; H.put(r,11,'სულ',withFill(XS.t,'rep')); H.f(r,12,'SUM(M'+c1+':M'+c2+')',withFill(XS.n,'rep'));
+  const CH=col=>q(CN)+'$'+col+'$'+c1+':$'+col+'$'+c2;
+  // --- გადახდები ---
+  const Y=Sheet(); Y.put(0,0,'გადახდილი ქირა',XS.sec); Y.put(0,4,'გადახდილი პირგასამტეხლო',XS.sec);
+  ['თარიღი','თანხა','შენიშვნა'].forEach((v,c)=>{Y.put(1,c,v,XS.h);Y.put(1,c+4,v,XS.h);});
+  C.payments.forEach((p,i)=>{ Y.put(i+2,0,xd(p.date),inpD,'n'); Y.put(i+2,1,p.amount,inpS); Y.put(i+2,2,p.note||'',XS.t); });
+  C.penPayments.forEach((p,i)=>{ Y.put(i+2,4,xd(p.date),inpD,'n'); Y.put(i+2,5,p.amount,inpS); Y.put(i+2,6,p.note||'',XS.t); });
+  const pEnd=Math.max(3,C.payments.length+2), qEnd=Math.max(3,C.penPayments.length+2);
+  const PY=col=>q(YN)+'$'+col+'$3:$'+col+'$'+pEnd, PQ=col=>q(YN)+'$'+col+'$3:$'+col+'$'+qEnd;
+  // --- გაანგარიშება ---
+  const K=Sheet(); r=0;
+  K.put(r,0,'გაანგარიშება ფორმულებით',XS.sec); r++;
+  K.put(r,0,'B სვეტის თარიღები მოვლენებია (ვადა, გადახდა, შეწყვეტა, შეღავათის საზღვარი). ახალი თარიღის დასამატებლად ჩასვი სტრიქონი, ჩაწერე თარიღი და ზედა სტრიქონის ფორმულები ჩამოაკოპირე. S სვეტი პროგრამის შედეგია, T სხვაობაა.',XS.pm); K.merge(r,0,19); K.h(r,30); r+=2;
+  const kh=['№','თარიღი','მოვლენა','დარიცხული ქირა','გადახდილი ქირა','ქირის დავალიანება','მ.შ. ვადამოსული','მ.შ. ვადამოუსვლელი','დღე წინა თარიღიდან','ვადამოსული (წინა თარიღზე)','% დღეში','მინიმუმი','სახე','შეღავათი?','დღიური','დარიცხული პირგასამტ.','გადახდილი პირგასამტ.','პირგასამტ. დავალიანება','პროგრამის შედეგი','სხვაობა'];
+  kh.forEach((v,c)=>K.put(r,c,v,c>=18?withFill(XS.h,'calc'):XS.h)); K.h(r,42); r++;
+  const k1=r+1;
+  C.res.rows.forEach((row,i)=>{
+    const x=r+1, p=x-1, cls=rowClass(row);
+    K.put(r,0,i+1,XS.i); K.put(r,1,xd(row.date),inpD,'n'); K.put(r,2,strip(rowEvents(row).map(evText).filter(Boolean).join(' | ')).slice(0,250),withFill(XS.t,cls));
+    K.f(r,3,'SUMIFS('+CH('M')+','+CH('N')+',B'+x+')',XS.n);
+    K.f(r,4,'SUMIFS('+PY('B')+','+PY('A')+',B'+x+')',XS.n);
+    K.f(r,5,'ROUND(SUMIFS('+CH('M')+','+CH('N')+',"<="&B'+x+')-SUMIFS('+PY('B')+','+PY('A')+',"<="&B'+x+'),2)',XS.n);
+    K.f(r,6,'ROUND(MAX(0,SUMIFS('+CH('M')+','+CH('O')+',"<="&B'+x+')-SUMIFS('+PY('B')+','+PY('A')+',"<="&B'+x+')),2)',XS.n);
+    K.f(r,7,'ROUND(F'+x+'-G'+x+',2)',XS.n);
+    if(i===0){ [8,9,10,11,12,13,14,15].forEach(c=>K.put(r,c,null,XS.t)); K.f(r,16,'SUMIFS('+PQ('F')+','+PQ('E')+',B'+x+')',XS.n); K.f(r,17,'ROUND(0-Q'+x+',2)',XS.n); }
+    else {
+      const d1='(B'+p+'+1)';
+      K.f(r,8,'B'+x+'-B'+p,XS.i); K.f(r,9,'G'+p,XS.n);
+      K.f(r,10,'LOOKUP('+d1+','+TR('A')+','+TR('C')+')',XS.n5); K.f(r,11,'LOOKUP('+d1+','+TR('A')+','+TR('D')+')',XS.n);
+      K.f(r,12,'LOOKUP('+d1+','+TR('A')+','+TR('B')+')',XS.tc,true);
+      K.f(r,13,'COUNTIFS('+LR('B')+',"<="&'+d1+','+LR('C')+',">="&'+d1+','+LR('F')+',"კი")',XS.i);
+      K.f(r,14,'IF(N'+x+'>0,0,IF(J'+x+'<=0.004,0,IF(M'+x+'="ფიქს.",LOOKUP('+d1+','+TR('A')+','+TR('E')+'),MAX(J'+x+'*K'+x+'/100,L'+x+'))))',XS.n5);
+      K.f(r,15,'ROUND(O'+x+'*I'+x+',2)',XS.n);
+      K.f(r,16,'SUMIFS('+PQ('F')+','+PQ('E')+',B'+x+')',XS.n);
+      K.f(r,17,'ROUND(R'+p+'+P'+x+'-Q'+x+',2)',XS.n);
+    }
+    K.put(r,18,row.penDebt,withFill(XS.n,'calc')); K.f(r,19,'ROUND(R'+x+'-S'+x+',2)',withFill(XS.n,'calc'));
+    r++;
+  });
+  const k2=r;
+  // --- შედარება ---
+  const M=Sheet(); r=0;
+  M.put(r,0,'შედარება: ექსელის ფორმულები და პროგრამის შედეგი',XS.title); M.merge(r,0,4); r++;
+  M.put(r,0,(S.case.lessee?S.case.lessee+' · ':'')+'მდგომარეობა '+D(R)+'-ის ჩათვლით'+(engModified()?' · ლოგიკა შეცვლილია (სატესტო)':''),XS.meta); M.merge(r,0,4); r+=2;
+  ['მაჩვენებელი','ექსელის ფორმულით','პროგრამის შედეგი','სხვაობა','შედეგი'].forEach((v,c)=>M.put(r,c,v,XS.h)); r++;
+  const m1=r+1;
+  const dAfter='('+repCell+'+1)';
+  const dailyF='IF(COUNTIFS('+LR('B')+',"<="&'+dAfter+','+LR('C')+',">="&'+dAfter+','+LR('F')+',"კი")>0,0,IF('+q(KN)+'G'+k2+'<=0.004,0,IF(LOOKUP('+dAfter+','+TR('A')+','+TR('B')+')="ფიქს.",LOOKUP('+dAfter+','+TR('A')+','+TR('E')+'),MAX('+q(KN)+'G'+k2+'*LOOKUP('+dAfter+','+TR('A')+','+TR('C')+')/100,LOOKUP('+dAfter+','+TR('A')+','+TR('D')+')))))';
+  const cmp=[
+    ['ქირის დავალიანება',q(KN)+'F'+k2,s.debt],
+    ['მ.შ. ვადამოსული',q(KN)+'G'+k2,s.base],
+    ['მ.შ. ვადამოუსვლელი',q(KN)+'H'+k2,s.notDue],
+    ['დარიცხული ქირა საანგარიშო თარიღამდე','SUMIFS('+CH('M')+','+CH('N')+',"<="&'+repCell+')',s.charged],
+    ['გადახდილი ქირა','SUMIFS('+PY('B')+','+PY('A')+',"<="&'+repCell+')',s.paid],
+    ['დარიცხული პირგასამტეხლო','SUM('+q(KN)+'P'+k1+':P'+k2+')',s.penAccrued],
+    ['გადახდილი პირგასამტეხლო','SUM('+q(KN)+'Q'+k1+':Q'+k2+')',s.penPaid],
+    ['პირგასამტეხლოს დავალიანება',q(KN)+'R'+k2,s.penDebt],
+    ['დღიური პირგასამტეხლო '+D(R+1)+'-დან',dailyF,s.dailyNow],
+  ];
+  cmp.forEach(([l,f,v])=>{ const x=r+1; M.put(r,0,l,XS.k); M.f(r,1,f,XS.n); M.put(r,2,v,XS.n); M.f(r,3,'ROUND(B'+x+'-C'+x+',2)',XS.n); M.f(r,4,'IF(ABS(D'+x+')<0.005,"ემთხვევა ✓","განსხვავდება!")',XS.ok,true); r++; });
+  const x=r+1; M.put(r,0,'გაანგარიშების სტრიქონები, სადაც პირგასამტ. დავალიანება განსხვავდება',XS.k); M.f(r,1,'COUNTIF('+q(KN)+'T'+k1+':T'+k2+',"<>0")',XS.i); M.put(r,2,0,XS.i); M.f(r,3,'B'+x+'-C'+x,XS.i); M.f(r,4,'IF(D'+x+'=0,"ემთხვევა ✓","განსხვავდება!")',XS.ok,true); r++;
+  const m2=r; r++;
+  M.put(r,0,'საერთო შედეგი',XS.k); M.f(r,1,'IF(COUNTIF(E'+m1+':E'+m2+',"განსხვავდება!")=0,"ყველაფერი ემთხვევა ✓","არის განსხვავება — იხ. ზემოთ")',XS.ok,true); M.merge(r,1,4); r+=2;
+  ['როგორ გამოვიყენო:',
+   '1. ამ ფაილში იგივე წესები ექსელის ჩვეულებრივი ფორმულებითაა დაწერილი (SUMIFS, ROUND, LOOKUP, COUNTIFS) და პროგრამის კოდისგან დამოუკიდებლად ითვლის.',
+   '2. „დარიცხვები“: ყოველი დარიცხვის თანხა ფორმულითაა: სრული ქირა = წლიური × თვე / 12; ნაწილობრივი = სრული ÷ სრული პერიოდის დღეები × დღეები; შეღავათის დღეები ფურცლიდან „შეღავათები“.',
+   '3. „გაანგარიშება“: ყოველ თარიღზე დავალიანება = დარიცხული − გადახდილი; ვადამოსული = ის, რისი ვადაც დადგა − გადახდილი; პირგასამტეხლო = დღიური (წინა თარიღის ვადამოსულზე) × დღეები.',
+   '4. ყვითელი უჯრები საწყისი მონაცემებია. შეგიძლია შეცვალო (მაგ. გადახდის თანხა) და ნახო, როგორ იცვლება ექსელის შედეგი. „პროგრამის შედეგი“ სვეტი ფიქსირებულია, ამიტომ ასეთი ცვლილებისას განსხვავება ბუნებრივია.',
+   '5. თუ ფაილის გახსნისას რიცხვები არ ჩანს, დააჭირე Ctrl+Alt+F9 (ყველაფრის თავიდან დათვლა).'
+  ].forEach(t=>{ M.put(r,0,t,t.endsWith(':')?XS.sec:XS.p); M.merge(r,0,4); M.h(r,t.length>110?30:16); r++; });
+  XLSX.utils.book_append_sheet(wb,M.done([46,18,18,12,18]),MN);
+  XLSX.utils.book_append_sheet(wb,K.done([5,11,48,13,13,13,13,13,8,13,8,9,7,8,11,12,12,14,14,10]),KN);
+  XLSX.utils.book_append_sheet(wb,H.done([5,24,11,11,8,12,7,13,9,9,9,9,13,11,11,50]),CN);
+  XLSX.utils.book_append_sheet(wb,Y.done([11,13,30,3,11,13,30]),YN);
+  XLSX.utils.book_append_sheet(wb,P.done([34,22,10,14,16]),PN);
+  XLSX.utils.book_append_sheet(wb,L.done([30,11,11,14,12,12]),LN);
+  const okBad=(rng,cell)=>({sqref:rng,rules:[{f:'ISNUMBER(SEARCH("ემთხვევა",'+cell+'))',ok:true},{f:'ISNUMBER(SEARCH("განსხვავ",'+cell+'))',ok:false}]});
+  const numCF=(rng,cell)=>({sqref:rng,rules:[{f:'AND(ISNUMBER('+cell+'),ABS('+cell+')>=0.005)',ok:false},{f:'AND(ISNUMBER('+cell+'),ABS('+cell+')<0.005)',ok:true}]});
+  const cf={0:[okBad('E'+m1+':E'+m2,'E'+m1),okBad('B'+(m2+2),'B'+(m2+2)),numCF('D'+m1+':D'+m2,'D'+m1)],1:[numCF('T'+k1+':T'+k2,'T'+k1)]};
+  return writeWb(wb,fname('xlsx','შესამოწმებელი'),true,cf);
+}
+
+// ---------- ფაილის თვითშენახვა (ბიბლიოთეკა და ლოგიკა HTML-ის შიგნით) ----------
+function replaceScript(src,id,content){
+  const open=src.indexOf('<script id="'+id+'"'); if(open<0) throw new Error('ფაილში ვერ ვიპოვე '+id);
+  const gt=src.indexOf('>',open)+1, close=src.indexOf('<\/script>',gt);
+  return src.slice(0,gt)+content+src.slice(close);
+}
+function buildSelf(){
+  if(/<\/script/i.test(ENGINE_TXT)) throw new Error('კოდში არ შეიძლება ეწეროს „<\/script“.');
+  let h=replaceScript(SRC,'lib-data',JSON.stringify(LIB,null,1).replace(/<\//g,'<\\/'));
+  h=replaceScript(h,'engine-src',ENGINE_TXT);
+  return h;
+}
+async function saveSelf(){
+  const html=buildSelf(); let name='ქირა და პირგასამტეხლო.html';
+  try{ const p=decodeURIComponent(location.pathname.split('/').pop()||''); if(/\.html?$/i.test(p)) name=p; }catch(e){}
+  if(window.showSaveFilePicker){
+    try{ const fh=await window.showSaveFilePicker({suggestedName:name,types:[{description:'HTML',accept:{'text/html':['.html']}}]}); const w=await fh.createWritable(); await w.write(html); await w.close(); libDirty=engDirty=false; doRefresh(); return 'ფაილი შეინახა. ცვლილება ძალაშია ამ ფაილის შემდეგ გახსნაზე.'; }
+    catch(e){ if(e&&e.name==='AbortError') return 'შენახვა გაუქმდა.'; }
+  }
+  download(new Blob([html],{type:'text/html'}),name); libDirty=engDirty=false; doRefresh();
+  return 'ჩამოიტვირთა ახალი ფაილი „'+name+'“. ძველი ფაილი ამით ჩაანაცვლე.';
+}
+window.addEventListener('beforeunload',e=>{ if(libDirty||engDirty){ e.preventDefault(); e.returnValue=''; } });
+
+// ---------- პაროლი ----------
+function lockUi(boxId,onChange){
+  const box=$('#'+boxId);
+  if(unlocked){ box.innerHTML='<span class="pill ok">რედაქტირება ჩართულია</span><button class="btn sm" data-lock>ჩაკეტვა</button><details style="display:inline-block"><summary style="font-size:13px">პაროლის შეცვლა</summary><span class="lockrow" style="margin-top:6px"><input type="password" data-p1 placeholder="ახალი პაროლი"><input type="password" data-p2 placeholder="გაიმეორე"><button class="btn sm" data-setpw>შეცვლა</button></span></details><span data-msg style="font-size:13px"></span>'; }
+  else if(!LIB.pw){ box.innerHTML='<span class="muted" style="font-size:13px">რედაქტირებისთვის ჯერ პაროლი დააყენე:</span><input type="password" data-p1 placeholder="პაროლი"><input type="password" data-p2 placeholder="გაიმეორე"><button class="btn sm pri" data-setpw>დაყენება და გახსნა</button><span data-msg style="font-size:13px"></span>'; }
+  else { box.innerHTML='<span class="pill">დაკეტილია</span><input type="password" data-p1 placeholder="პაროლი"><button class="btn sm pri" data-open>გახსნა</button><span data-msg style="font-size:13px"></span>'; }
+  const msg=t=>{const m=box.querySelector('[data-msg]'); if(m) m.innerHTML=t;};
+  const b1=box.querySelector('[data-lock]'); if(b1) b1.onclick=()=>{unlocked=false;onChange();};
+  const b2=box.querySelector('[data-open]'); if(b2){ const go=()=>{ if(hash(box.querySelector('[data-p1]').value)===LIB.pw){unlocked=true;onChange();} else msg('<span style="color:var(--err)">პაროლი არასწორია.</span>'); }; b2.onclick=go; box.querySelector('[data-p1]').onkeydown=e=>{if(e.key==='Enter')go();}; }
+  const b3=box.querySelector('[data-setpw]'); if(b3) b3.onclick=()=>{ const a=box.querySelector('[data-p1]').value,b=box.querySelector('[data-p2]').value; if(a.length<4) return msg('<span style="color:var(--err)">მინიმუმ 4 სიმბოლო.</span>'); if(a!==b) return msg('<span style="color:var(--err)">არ ემთხვევა.</span>'); LIB.pw=hash(a); libDirty=true; unlocked=true; onChange(); doRefresh(); };
+}
+
+// ---------- ბიბლიოთეკის ჩანართი ----------
+function renderLib(){
+  lockUi('libLock',renderLib);
+  const libChanged=()=>{ libDirty=true; renderTypeOptions(); refresh(); $('#libStatus').textContent='ცვლილება ჯერ ფაილში არ შენახულა.'; };
+  if(unlocked){
+    const libEd=()=>editor('libBody',LIB.reliefs,LIBCOLS,{onChange:libChanged,hint:'ერთი დასახელება = ერთი ჯგუფი.'});
+    const listChanged=()=>{ libChanged(); libEd(); };
+    libEd();
+    editor('typesBody',LIB.types,[{k:'name',l:'ტიპი',w:200}],{onChange:listChanged});
+    editor('tagsBody',LIB.tags,[{k:'name',l:'თეგი',w:200}],{onChange:listChanged});
+  } else {
+    $('#libBody').innerHTML=LIB.reliefs.length?roTable(LIB.reliefs,LIBCOLS):'<div class="muted">ცარიელია.</div>';
+    const pills=a=>a.map(t=>'<span class="pill" style="margin:0 6px 6px 0">'+esc(t.name)+'</span>').join('')||'<span class="muted">ცარიელია.</span>';
+    $('#typesBody').innerHTML=pills(LIB.types); $('#tagsBody').innerHTML=pills(LIB.tags);
+  }
+  $('#bLibSave').disabled=!unlocked; $('#bLibImport').disabled=!unlocked;
+  $('#libStatus').textContent=libDirty?'ცვლილება ჯერ ფაილში არ შენახულა.':'';
+}
+$('#bLibSave').onclick=async()=>{ try{ $('#libStatus').textContent=await saveSelf(); }catch(err){ $('#libStatus').textContent='ვერ შეინახა: '+err.message; } };
+$('#bLibExport').onclick=()=>{ const o={types:LIB.types,tags:LIB.tags,reliefs:LIB.reliefs}; download(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),'შეღავათების ბიბლიოთეკა.json'); };
+$('#bLibImport').onclick=()=>$('#fLib').click();
+$('#fLib').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ try{ const o=JSON.parse(t); if(!Array.isArray(o.reliefs)) throw new Error('reliefs არ არის'); migLib(o); LIB.reliefs=o.reliefs; if(o.types.length) LIB.types=o.types; if(o.tags.length) LIB.tags=o.tags; libDirty=true; renderLib(); renderTypeOptions(); refresh(); }catch(err){ $('#libStatus').textContent='ვერ წავიკითხე: '+err.message; } }); e.target.value=''; };
+
+// ---------- ლოგიკის ჩანართი ----------
+function codeHtml(txt){ return esc(txt).replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g,'<span class="cm">$1</span>'); }
+function renderLogic(){
+  lockUi('engLock',renderLogic);
+  $('#engView').innerHTML=codeHtml(ENGINE_TXT);
+  $('#engEdit').classList.toggle('hide',!unlocked); $('#engView').classList.toggle('hide',unlocked);
+  if(unlocked&&!$('#engText').dataset.loaded){ $('#engText').value=ENGINE_TXT; $('#engText').dataset.loaded=1; }
+  if(!unlocked) delete $('#engText').dataset.loaded;
+}
+function engMsg(t,bad){ $('#engMsg').innerHTML='<span style="color:var('+(bad?'--err':'--ok')+')">'+esc(t)+'</span>'; }
+function tryEngine(txt){
+  const e2=loadEngine(txt);
+  // სწრაფი შემოწმება: მარტივი მაგალითი უნდა დაითვალოს
+  const d=e2.dn(2024,1,1); const t=e2.calculate({reportDate:d+40,terms:[{from:null,type:'pct',rate:0.1,minDaily:0}],charges:[{date:d,due:d,amount:1000}],payments:[],penPayments:[]});
+  if(!t||!t.summary||typeof t.summary.penDebt!=='number') throw new Error('calculate შედეგს არ აბრუნებს');
+  return e2;
+}
+$('#bEngTry').onclick=()=>{ const txt=$('#engText').value; try{ const e2=tryEngine(txt); E=e2; ENGINE_TXT=txt; engDirty=true; engErr=null; doRefresh(); engMsg('ამოქმედდა ამ ფანჯარაში. რიცხვები გადაითვალა.'); }catch(err){ engMsg('შეცდომა, ძველი ლოგიკა დარჩა: '+err.message,true); } };
+$('#bEngSave').onclick=async()=>{ const txt=$('#engText').value; try{ if(txt!==ENGINE_TXT){ E=tryEngine(txt); ENGINE_TXT=txt; } engMsg(await saveSelf()); }catch(err){ engMsg('ვერ შეინახა: '+err.message,true); } };
+$('#bEngReset').onclick=()=>{ if(!confirmInline('bEngReset')) return; E=loadEngine(ENG_FACTORY); ENGINE_TXT=ENG_FACTORY; $('#engText').value=ENG_FACTORY; engDirty=true; doRefresh(); engMsg('ქარხნული ლოგიკა აღდგა ამ ფანჯარაში. ფაილში ჩასაწერად დააჭირე „ფაილში შენახვა“.'); };
+
+renderEditors(); bindFields(); doRefresh();
+window.__pc={get S(){return S;},set S(v){S=migrate(v);renderEditors();bindFields();doRefresh();},compile:()=>compile(),reportHtml:()=>reportHtml(compile()),get LIB(){return LIB;},buildSelf:()=>buildSelf(),exportCheck:()=>exportCheck(),exportXlsx:()=>exportXlsx(),hash,showTab,get E(){return E;}};
+})();
+</script>
+</body>
+</html>

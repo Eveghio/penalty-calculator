@@ -1,0 +1,81 @@
+{
+ "case": {
+  "lessee": "შპს „ნიმუში“",
+  "contract": "№0, 01.01.2024 (სანიმუშო)",
+  "object": "სანიმუშო ქონება",
+  "reportDate": "01.12.2026",
+  "ctype": "იჯარა",
+  "signed": "15.12.2023"
+ },
+ "mode": "auto",
+ "gen": {
+  "start": "01.01.2024",
+  "anchor": "",
+  "periodMonths": "6",
+  "timing": "arrears",
+  "dueOffset": "0",
+  "rents": [
+   {
+    "from": "",
+    "annual": "24000"
+   }
+  ],
+  "dueMode": "offset",
+  "dueDay": ""
+ },
+ "end": {
+  "type": "early",
+  "date": "01.08.2026",
+  "method": "period",
+  "rule": "earlier",
+  "noticeDate": "05.08.2026",
+  "manualDue": "",
+  "mStart": "",
+  "mNatural": "",
+  "mFullRent": "",
+  "mAnnual": "",
+  "dayCount": "standard",
+  "noticeN": "1",
+  "noticeUnit": "months"
+ },
+ "charges": [
+  {
+   "due": "",
+   "amount": "",
+   "note": ""
+  }
+ ],
+ "extra": [
+  {
+   "date": "",
+   "due": "",
+   "amount": "",
+   "note": ""
+  }
+ ],
+ "payments": [
+  {
+   "date": "28.06.2024",
+   "amount": "12000",
+   "note": ""
+  },
+  {
+   "date": "15.03.2025",
+   "amount": "8000",
+   "note": ""
+  }
+ ],
+ "penPayments": [
+  {
+   "date": "",
+   "amount": "",
+   "note": ""
+  }
+ ],
+ "penalty": {
+  "type": "pct",
+  "rate": "0.1",
+  "minDaily": "",
+  "fixed": ""
+ }
+}
